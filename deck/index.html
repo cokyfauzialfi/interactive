@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pragmatics Adab: Live demo slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  --teal:#0b4f4a; --ink:#0b2e2b; --cream:#f4efe4; --amber:#e0a05f; --amber-lt:#f4c98f; --mute:#3d5654;
+  --phone-w:390px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#071f1d;overflow:hidden;font-family:'Inter',system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--cream);overflow:hidden}
+#left{position:absolute;left:110px;top:0;width:900px;height:1080px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.brand{position:absolute;left:110px;top:56px;display:flex;align-items:center;gap:16px;font-size:26px;font-weight:700;color:var(--teal)}
+.brand img{width:52px;height:52px}
+#kicker{font-size:28px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a5a1f}
+#title{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:92px;line-height:1.02;letter-spacing:-1.5px;color:var(--teal)}
+#title.long{font-size:76px}
+#sub{font-size:38px;line-height:1.3;font-weight:600;margin:0}
+#bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px}
+#bullets li{position:relative;padding-left:44px;font-size:40px;line-height:1.28;font-weight:400}
+#bullets.dense{gap:16px}
+#bullets.dense li{font-size:34px;line-height:1.25}
+#bullets li::before{content:"";position:absolute;left:4px;top:.5em;width:18px;height:18px;background:var(--amber);transform:rotate(45deg)}
+#qrs{display:none;gap:28px}
+#qrs .qc{background:#fff;border:2px solid #d9d1bf;border-radius:20px;padding:20px 22px;display:flex;align-items:center;gap:20px}
+#qrs img{width:150px;height:150px;display:block}
+#qrs .qt{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:32px;line-height:1.1}
+#qrs .qd{font-size:24px;margin-top:6px;color:var(--mute)}
+#url{font-size:32px;font-weight:700;color:var(--teal);display:none}
+#siteRow{display:none}
+.btn.big{display:inline-block;font-size:30px;padding:12px 28px;background:var(--teal);color:#fff;text-decoration:none;min-height:60px}
+.btn.big:hover{background:var(--ink)}
+.btn.big.alt{background:#fff;color:var(--teal);margin-left:12px}
+.btn.big.alt:hover{background:var(--teal);color:#fff}
+#winWrap{position:absolute;right:120px;top:50%;margin-top:-250px;width:640px;display:none;background:#0b2e2b;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(11,46,43,.35)}
+#winBar{height:36px;display:flex;align-items:center;gap:8px;padding:0 14px}
+#winBar i{width:12px;height:12px;border-radius:50%;background:#3d5654}
+#winWrap img{display:block;width:640px;height:431px}
+
+/* phone */
+#phoneWrap{position:absolute;right:130px;top:50%;margin-top:-415px;width:calc(var(--phone-w) + 32px);height:830px;transform:scale(1.04);transform-origin:center;transition:width .25s}
+#phoneFrame{position:absolute;inset:0;background:#0b2e2b;border-radius:52px;padding:16px;box-shadow:0 30px 60px rgba(11,46,43,.35)}
+#screen{position:relative;width:100%;height:100%;background:#fff;border-radius:38px;overflow:hidden}
+#sim{display:block;width:100%;height:100%;border:0;background:#fff}
+#qrScreen{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+#qrScreen img{width:290px;height:290px}
+#qrScreen b{font-family:'Fraunces',Georgia,serif;font-size:30px;line-height:1.15;color:var(--teal)}
+#qrScreen span{font-size:22px;color:var(--mute);line-height:1.3}
+#hint{position:absolute;right:130px;bottom:34px;width:calc((var(--phone-w) + 32px)*1.04);text-align:center;font-size:24px;font-weight:600;color:var(--teal)}
+
+/* controls */
+#bar{position:absolute;left:110px;bottom:34px;display:flex;align-items:center;gap:12px;transition:opacity .4s}
+#bar.idle{opacity:0}
+.btn{font:600 22px 'Inter',system-ui,sans-serif;min-height:48px;min-width:48px;padding:6px 16px;border-radius:12px;border:2px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
+.btn:hover{background:var(--teal);color:#fff}
+.btn[aria-pressed="true"]{background:var(--teal);color:#fff}
+.sep{width:2px;height:30px;background:#cfc6b2;margin:0 6px}
+#count{font-size:22px;font-weight:600;color:var(--mute);min-width:70px;text-align:center}
+#progress{position:absolute;left:0;bottom:0;height:8px;background:var(--amber);transition:width .3s}
+#help{position:absolute;left:110px;bottom:92px;font-size:20px;color:var(--mute);transition:opacity .4s}
+#help.idle{opacity:0}
+
+/* animated install tutorial */
+#tut{position:absolute;inset:0;display:none;background:#fff;overflow:hidden;font-family:'Inter',system-ui,sans-serif;color:#202124;cursor:pointer}
+#tut .t390{position:absolute;left:50%;top:0;width:390px;height:100%;margin-left:-195px;overflow:hidden;background:#fff}
+.tchrome{position:absolute;left:0;top:0;width:390px;height:60px;background:#f1f3f4;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px}
+.taddr{flex:1;height:40px;border-radius:20px;background:#fff;border:1px solid #dadce0;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:15px;color:#3c4043;white-space:nowrap;overflow:hidden}
+.tdots{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.tdots.press{background:#d6dadc}
+.tpage{position:absolute;left:0;top:60px;width:390px;bottom:0;background:#fff}
+.thead{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;font-weight:600;font-size:17px}
+.thead img{width:36px;height:36px}
+.ttabs{height:44px;display:flex;gap:22px;padding:0 20px;align-items:center;font-size:15px;color:#5d6778;border-bottom:1px solid #e3e6ea}
+.twel{padding:18px 20px 0;font-family:Georgia,serif}
+.twel small{font:700 12px 'Inter',sans-serif;letter-spacing:.12em;color:#5d6778;margin-right:10px}
+.twel b{font-size:26px;color:#0b2e2b}
+.twel p{margin:10px 0 0;font-size:16px;line-height:22px;height:66px;overflow:hidden}
+.tcard{position:absolute;left:16px;right:16px;top:248px;height:176px;border:1px solid #e3e6ea;border-left:5px solid #0f7a70;border-radius:14px;padding:16px 16px}
+.tcard .k{font:700 12px 'Inter',sans-serif;letter-spacing:.1em;color:#0f7a70}
+.tcard p{margin:8px 0 0;font-size:14px;line-height:20px;color:#5d6778;height:40px;overflow:hidden}
+.tbtn{position:absolute;left:16px;right:16px;bottom:16px;height:52px;border-radius:26px;background:#0f7a70;color:#fff;font:600 17px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.tbtn.press{transform:scale(.96);background:#0a5c54}
+.tmenu{position:absolute;right:8px;top:8px;width:250px;padding:6px 0;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.28);opacity:0;transform:scale(.92);transform-origin:top right;pointer-events:none;transition:opacity .2s,transform .2s;transition-delay:0s}
+.tmenu div{height:46px;display:flex;align-items:center;padding:0 18px;font-size:16px;transition:background .2s}
+.tmenu div.hl{background:#dfeeed;font-weight:600}
+.tdlg{position:absolute;left:30px;top:290px;width:330px;background:#fff;border-radius:24px;padding:22px 22px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .25s,transform .25s}
+.tdlg h4{margin:0 0 14px;font:600 20px 'Inter',sans-serif}
+.tdlg .row{display:flex;align-items:center;gap:12px}
+.tdlg .row img{width:44px;height:44px}
+.tdlg .row b{display:block;font-size:16px}
+.tdlg .row span{font-size:13px;color:#5f6368}
+.tdlg .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.tdlg .acts i{font-style:normal;font:600 15px 'Inter',sans-serif;padding:10px 18px;border-radius:20px;color:#0f7a70}
+.tdlg .acts i.in{background:#0f7a70;color:#fff;transition:transform .15s}
+.tdlg .acts i.in.press{transform:scale(.94)}
+.thome{position:absolute;inset:0;background:linear-gradient(160deg,#16605a 0%,#0b2e2b 70%);opacity:0;pointer-events:none;transition:opacity .35s}
+.thome .ic{position:absolute;width:72px;height:72px;border-radius:18px;background:rgba(255,255,255,.18)}
+.thome .ic.c2{background:rgba(224,160,95,.55)}
+.thome .ic.c3{background:rgba(255,255,255,.3)}
+.thome .new{position:absolute;left:24px;top:294px;width:72px;text-align:center;color:#fff;font-size:13px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1) .5s}
+.thome .new img{width:72px;height:72px;display:block;border-radius:18px;margin-bottom:6px}
+.thome .toast{position:absolute;left:30px;right:30px;bottom:70px;background:#202124;color:#fff;border-radius:22px;padding:14px 18px;font-size:15px;text-align:center;opacity:0;transition:opacity .3s .9s}
+#tut[data-show="menu"] .tmenu{opacity:1;transform:none;transition-delay:.75s}
+#tut[data-show="dialog"] .tdlg{opacity:1;transform:none}
+#tut[data-show="dialog"] .tpage,#tut[data-show="dialog"] .tchrome{filter:brightness(.55)}
+#tut[data-show="home"] .thome{opacity:1}
+#tut[data-show="home"] .thome .new{transform:scale(1)}
+#tut[data-show="home"] .thome .toast{opacity:1}
+.tcur{position:absolute;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(11,46,43,.16);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.35);opacity:0;transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .3s;z-index:9;pointer-events:none}
+.tcur.tap::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #e0a05f;animation:tring .6s ease-out}
+@keyframes tring{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+#bullets.anim li{opacity:.4;transition:opacity .3s}
+#bullets.anim li.cur{opacity:1;font-weight:600;color:var(--teal)}
+
+/* on-screen keyboard */
+#sim{transition:height .22s}
+#kbd{position:absolute;left:0;right:0;bottom:0;height:232px;background:#e6e9ec;padding:8px 4px 10px;display:flex;flex-direction:column;gap:8px;transform:translateY(105%);transition:transform .22s;z-index:5;user-select:none;-webkit-user-select:none}
+#kbd.show{transform:none}
+#kbd .kr{display:flex;gap:5px;justify-content:center;height:46px}
+#kbd .k{flex:1;min-width:0;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font:500 20px 'Inter',system-ui,sans-serif;color:#202124;box-shadow:0 1px 0 rgba(0,0,0,.25);position:relative;cursor:pointer}
+#kbd .k.sp{background:#c8ccd1;flex:1.5;font-size:17px}
+#kbd .k.space{flex:5;font-size:14px;color:#5f6368}
+#kbd .k.en{background:#0f7a70;color:#fff;flex:1.5}
+#kbd .k.half{flex:.5;visibility:hidden;box-shadow:none}
+#kbd .k.on{background:#0f7a70;color:#fff}
+#kbd .k.kp{background:#d3d7db}
+#kbd .k.en.kp{background:#0a5c54}
+#kbd .k[data-ch].kp::before{content:attr(data-ch);position:absolute;bottom:52px;left:50%;transform:translateX(-50%);min-width:46px;height:56px;padding:0 12px;background:#fff;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.3);font-size:30px;display:flex;align-items:center;justify-content:center;z-index:6}
+
+/* Windows scenes */
+#wtut{position:absolute;right:110px;top:50%;margin-top:-270px;width:700px;height:520px;border-radius:16px;overflow:hidden;display:none;cursor:pointer;box-shadow:0 30px 60px rgba(11,46,43,.35);font-family:'Segoe UI','Inter',system-ui,sans-serif;color:#1b1b1b;background:#1f5fa8}
+#wtut .wbg{position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 15%,#9cc4ee 0%,#3b7cc4 45%,#183f78 100%)}
+.wtask{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(235,240,248,.82);display:flex;align-items:center;justify-content:center;gap:14px}
+.wtask i{width:24px;height:24px;border-radius:6px;background:#5f7ea8;opacity:.8}
+.wtask i:nth-child(3){background:#0f7a70}
+.wexp{position:absolute;left:60px;top:44px;width:580px;height:380px;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:filter .3s,opacity .3s}
+.wtb{height:38px;background:#f3f3f3;border-radius:10px 10px 0 0;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:14px;border-bottom:1px solid #e1e1e1}
+.wtb b{font-weight:400;flex:1}
+.wtb s{display:inline-block;width:12px;height:12px;border:1.5px solid #666;text-decoration:none}
+.wpath{height:34px;display:flex;align-items:center;padding:0 16px;font-size:13px;color:#555;border-bottom:1px solid #eee}
+.wfile{position:absolute;left:60px;top:106px;width:140px;padding:8px 4px 6px;text-align:center;font-size:13px;line-height:16px;border-radius:6px;border:1px solid transparent;word-break:break-all;transition:background .2s,border-color .2s}
+.wfile img{width:64px;height:64px;display:block;margin:0 auto 6px}
+.wfile.press{background:#cce4f7;border-color:#7ab7e6}
+#wtut[data-show="ss1"] .wexp,#wtut[data-show="ss2"] .wexp,#wtut[data-show="sac"] .wexp{filter:brightness(.7)}
+#wtut[data-show^="sec"] .wexp,#wtut[data-show="setup"] .wexp{opacity:0}
+.wss{position:absolute;left:120px;top:90px;width:460px;height:262px;background:#0e56a4;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;transform:scale(.96);pointer-events:none;transition:opacity .25s,transform .25s}
+#wtut[data-show="ss1"] .wss,#wtut[data-show="ss2"] .wss{opacity:1;transform:none}
+.wss h5{position:absolute;left:28px;top:26px;margin:0;font:600 24px 'Segoe UI','Inter',sans-serif}
+.wss p{position:absolute;left:28px;top:70px;width:404px;margin:0;font-size:16px;line-height:22px}
+.wlink{position:absolute;left:28px;top:150px;font-size:16px;text-decoration:underline;padding:4px 6px;margin-left:-6px;transition:background .2s,opacity .25s}
+.wlink.press{background:rgba(255,255,255,.28)}
+.winfo{position:absolute;left:28px;top:148px;font-size:15px;line-height:24px;opacity:0;transition:opacity .3s .15s}
+.wbtn{position:absolute;bottom:20px;height:36px;min-width:100px;padding:0 16px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid #fff;color:#fff;transition:transform .15s,background .15s}
+.wbtn.press{transform:scale(.95);background:rgba(255,255,255,.3)}
+.wbtn.run{right:148px;opacity:0;transition:opacity .3s .15s,transform .15s,background .15s}
+.wbtn.dont{right:24px;background:#fff;color:#0e56a4;font-weight:600}
+#wtut[data-show="ss2"] .winfo,#wtut[data-show="ss2"] .wbtn.run{opacity:1}
+#wtut[data-show="ss2"] .wlink{opacity:0}
+.wsac{position:absolute;left:120px;top:100px;width:460px;background:#fff;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:26px 28px 20px;opacity:0;transform:scale(.96);pointer-events:none;transition:opacity .25s,transform .25s}
+#wtut[data-show="sac"] .wsac{opacity:1;transform:none}
+.wsac .hd{display:flex;align-items:center;gap:14px}
+.wsac .hd svg{flex:none}
+.wsac h5{margin:0;font:600 21px 'Segoe UI','Inter',sans-serif;line-height:1.2}
+.wsac p{margin:14px 0 0;font-size:16px;line-height:22px;color:#333}
+.wsac .no{margin-top:12px;font-size:15px;font-weight:600;color:#a4262c}
+.wsac .acts{display:flex;justify-content:flex-end;margin-top:18px}
+.wsac .acts i{font-style:normal;font-size:15px;padding:8px 26px;background:#f0f0f0;border:1px solid #d0d0d0;border-radius:6px}
+.wsec{position:absolute;left:60px;top:40px;width:580px;height:400px;background:#f3f6fa;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s;overflow:hidden}
+#wtut[data-show^="sec"] .wsec{opacity:1}
+.wsec .nav{position:absolute;left:0;top:36px;bottom:0;width:190px;background:#eaeff6;padding-top:12px}
+.wsec .nav div{height:44px;display:flex;align-items:center;padding:0 16px;font-size:14px;color:#222;transition:background .2s}
+.wsec .nav div.press,.wsec .nav div.cur{background:#d6e3f3;font-weight:600}
+.wsec .pg{position:absolute;left:190px;top:36px;right:0;bottom:0;padding:22px 24px;opacity:0;transition:opacity .3s}
+.wsec h6{margin:0 0 14px;font:600 22px 'Segoe UI','Inter',sans-serif}
+.wsec .tile{display:inline-block;width:150px;height:84px;margin:0 10px 10px 0;background:#fff;border-radius:8px;border:1px solid #dfe5ee;vertical-align:top;padding:12px;font-size:13px}
+.wsec .card{background:#fff;border:1px solid #dfe5ee;border-radius:8px;padding:16px 18px;font-size:14px;line-height:20px}
+.wsec .card b{display:block;font-size:16px;margin-bottom:4px}
+.wsec .sl{display:inline-block;margin-top:12px;color:#0b5cad;text-decoration:underline;font-size:15px;padding:4px 6px;margin-left:-6px;transition:background .2s}
+.wsec .sl.press{background:#cfe0f3}
+#wtut[data-show="sec1"] .pg1,#wtut[data-show="sec2"] .pg2,#wtut[data-show="sec3"] .pg3{opacity:1}
+.wopt{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;line-height:19px;transition:background .2s}
+.wopt .rad{flex:none;width:18px;height:18px;margin-top:1px;border:2px solid #555;border-radius:50%;position:relative}
+.wopt b{display:block;font-size:15px}
+.wopt.press{background:#dcebf9}
+.wopt.press .rad{border-color:#0b5cad}
+.wopt.press .rad::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0b5cad}
+.wwarn{margin-top:12px;font-size:13px;line-height:18px;color:#5a5a5a;opacity:0;transition:opacity .3s}
+.wopt.press ~ .wwarn{opacity:1}
+.wsetup{position:absolute;left:140px;top:70px;width:420px;height:330px;background:#fff;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;transform:scale(.96);pointer-events:none;transition:opacity .25s,transform .25s}
+#wtut[data-show="setup"] .wsetup{opacity:1;transform:none}
+.wsetup .wtb{border-radius:8px 8px 0 0;font-size:12px}
+.wsetup .bd{padding:18px 22px;font-size:14px;line-height:20px}
+.wsetup .bd b{display:block;font-size:17px;margin-bottom:8px}
+.wsetup .fld{margin-top:14px;height:30px;border:1px solid #bbb;background:#fafafa;display:flex;align-items:center;padding:0 10px;font-size:12px;color:#444;overflow:hidden;white-space:nowrap}
+.wsetup .bt{position:absolute;left:0;right:0;bottom:0;height:56px;background:#f0f0f0;border-radius:0 0 8px 8px;border-top:1px solid #ddd}
+.wsetup .bt i{position:absolute;bottom:14px;height:28px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;border:1px solid #adadad;background:#e6e6e6;transition:transform .15s}
+.wsetup .bt i.press{transform:scale(.94);background:#cfe4f7;border-color:#2e7cc4}
+
+.wtask i.win{background:linear-gradient(#3a8ee6,#3a8ee6) 0 0/10px 10px no-repeat,linear-gradient(#3a8ee6,#3a8ee6) 13px 0/10px 10px no-repeat,linear-gradient(#3a8ee6,#3a8ee6) 0 13px/10px 10px no-repeat,linear-gradient(#3a8ee6,#3a8ee6) 13px 13px/10px 10px no-repeat;opacity:1;border-radius:0;transition:transform .15s}
+.wtask i.win.press{transform:scale(.85)}
+.wstart{position:absolute;left:170px;bottom:52px;width:360px;height:340px;background:rgba(248,250,253,.97);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:16px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s}
+#wtut[data-show="start"] .wstart,#wtut[data-show="search"] .wstart{opacity:1;transform:none}
+.wstart .sb{height:40px;border-radius:20px;background:#fff;border:1px solid #cfd6e0;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px;color:#6b7280}
+.wstart .sb .t2{display:none;color:#111;font-size:15px}
+#wtut[data-show="search"] .wstart .sb .t1{display:none}
+#wtut[data-show="search"] .wstart .sb .t2{display:inline}
+.wstart .pin{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;text-align:center;font-size:11px;color:#444}
+.wstart .pin i{display:block;width:44px;height:44px;border-radius:10px;margin:0 auto 4px;background:#cfd8e6}
+.wstart .pin i:nth-child(3n){background:#e3c79f}
+#wtut[data-show="search"] .wstart .pin{display:none}
+.wstart .res{display:none;margin-top:16px;font-size:12px;color:#555}
+#wtut[data-show="search"] .wstart .res{display:block}
+.wstart .row{margin-top:8px;height:52px;border-radius:8px;background:#e6eef9;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:15px;color:#111;transition:background .2s}
+.wstart .row small{display:block;color:#666;font-size:12px}
+.wstart .row.press{background:#c6dbf5}
+body.wide #hint{right:110px;width:700px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="brand"><img src="img/logo.svg" alt=""><span>Pragmatics for Adab-Based Digital Communication</span></div>
+
+  <div id="left">
+    <div id="kicker"></div>
+    <h1 id="title"></h1>
+    <p id="sub"></p>
+    <ul id="bullets"></ul>
+    <div id="qrs">
+      <div class="qc"><img src="img/qr-web-new.svg" alt="QR code to the web app"><div><div class="qt" id="qa1"></div><div class="qd" id="qa2"></div></div></div>
+      <div class="qc"><img src="img/qr-win.svg" alt="QR code to the Windows download"><div><div class="qt" id="qb1"></div><div class="qd" id="qb2"></div></div></div>
+    </div>
+    <div id="url">susihertiafriani.radenfatah.ac.id</div>
+    <div id="siteRow"><a class="btn big" id="openSite" href="https://susihertiafriani.radenfatah.ac.id" target="_blank" rel="noopener"></a> <button class="btn big alt" id="showSite" type="button"></button></div>
+  </div>
+
+  <div id="phoneWrap">
+    <div id="phoneFrame">
+      <div id="screen">
+        <iframe id="sim" title="Pragmatics app phone simulator" allow=""></iframe>
+
+        <div id="tut" data-show="page" title="Click to replay">
+          <div class="t390">
+            <div class="tchrome">
+              <div class="taddr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>susihertiafriani.radenfatah.ac.id</div>
+              <div class="tdots" id="tDots"><svg width="22" height="22" viewBox="0 0 24 24" fill="#3c4043"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></div>
+            </div>
+            <div class="tpage">
+              <div class="thead"><img src="img/logo.svg" alt="">Start here</div>
+              <div class="ttabs"><span>Home</span><span>Write</span><span>Export</span><span>View</span><span>Help</span></div>
+              <div class="twel"><small>WELCOME</small><b>Start here</b><p>Nine short units on how meaning works in chats, comments and messages, and how to write with adab online.</p></div>
+              <div class="tcard"><div class="k">INSTALL THE APP</div><p>Put the app on your phone so it opens like any other app, with its own icon, and keeps working without internet.</p><div class="tbtn" id="tBtn">Install on this phone</div></div>
+            </div>
+            <div class="tmenu" id="tMenu"><div id="m1"></div><div id="m2"></div><div id="m3"></div><div id="m4"></div><div id="m5"></div><div id="m6"></div><div id="m7"></div><div id="m8"></div></div>
+            <div class="tdlg"><h4 id="dT"></h4><div class="row"><img src="img/logo.svg" alt=""><div><b>Pragmatics Adab</b><span>susihertiafriani.radenfatah.ac.id</span></div></div><div class="acts"><i id="dC"></i><i class="in" id="dI"></i></div></div>
+            <div class="thome">
+              <div class="ic" style="left:24px;top:90px"></div><div class="ic c2" style="left:114px;top:90px"></div><div class="ic c3" style="left:204px;top:90px"></div><div class="ic" style="left:294px;top:90px"></div>
+              <div class="ic c3" style="left:24px;top:192px"></div><div class="ic" style="left:114px;top:192px"></div><div class="ic c2" style="left:204px;top:192px"></div><div class="ic c3" style="left:294px;top:192px"></div>
+              <div class="new"><img src="img/logo.svg" alt="">Pragmatics Adab</div>
+              <div class="toast" id="tToast"></div>
+            </div>
+            <div class="tcur" id="tCur"></div>
+          </div>
+        </div>
+        <div id="kbd" aria-hidden="true"></div>
+        <div id="qrScreen">
+          <img src="img/qr-web-new.svg" alt="QR code to the web app">
+          <b id="qs1"></b>
+          <span id="qs2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="winWrap"><div id="winBar"><i></i><i></i><i></i></div><img src="img/app-win-start.png" alt="Pragmatics app on Windows"></div>
+  <div id="wtut" data-show="explorer" title="Click to replay">
+    <div class="wbg"></div>
+    <div class="wexp">
+      <div class="wtb"><img src="img/logo.svg" alt="" width="16" height="16"><b>Downloads</b><s></s><s></s><s></s></div>
+      <div class="wpath">This PC  &rsaquo;  Downloads</div>
+      <div class="wfile" id="wFile"><img src="img/logo.svg" alt="">Pragmatics-Adab-Setup-0.9.1.exe</div>
+    </div>
+    <div class="wss">
+      <h5>Windows protected your PC</h5>
+      <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+      <div class="wlink" id="wMore">More info</div>
+      <div class="winfo">App: Pragmatics-Adab-Setup-0.9.1.exe<br>Publisher: Unknown publisher</div>
+      <div class="wbtn run" id="wRun">Run anyway</div>
+      <div class="wbtn dont">Don&rsquo;t run</div>
+    </div>
+    <div class="wsac">
+      <div class="hd"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a4262c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg><h5>Smart App Control blocked this app</h5></div>
+      <p>This app is not signed, or Windows does not know it is safe, so it will not run.</p>
+      <div class="no">There is no &ldquo;Run anyway&rdquo; button here.</div>
+      <div class="acts"><i>Close</i></div>
+    </div>
+    <div class="wsec">
+      <div class="wtb" style="background:#e4eaf3"><b>Windows Security</b><s></s><s></s><s></s></div>
+      <div class="nav"><div>Home</div><div>Virus &amp; threat protection</div><div>Account protection</div><div>Firewall &amp; network protection</div><div id="wNavApp">App &amp; browser control</div><div>Device security</div></div>
+      <div class="pg pg1"><h6>Security at a glance</h6><span class="tile">Virus &amp; threat protection</span><span class="tile">Account protection</span><span class="tile">Firewall &amp; network</span><span class="tile">App &amp; browser control</span></div>
+      <div class="pg pg2"><h6>App &amp; browser control</h6><div class="card"><b>Smart App Control</b>Blocks apps that are not trusted.<br><span class="sl" id="wSacLink">Smart App Control settings</span></div></div>
+      <div class="pg pg3"><h6>Smart App Control</h6>
+        <div class="wopt"><span class="rad"></span><div><b>On</b>Blocks untrusted apps.</div></div>
+        <div class="wopt"><span class="rad"></span><div><b>Evaluation</b>Windows is still learning how you use your PC.</div></div>
+        <div class="wopt" id="wOff"><span class="rad"></span><div><b>Off</b>Does not block untrusted apps.</div></div>
+        <div class="wwarn">Protection is lower while it is off. Turn it on again after installing (needs the April 2026 Windows 11 update or newer).</div>
+      </div>
+    </div>
+    <div class="wsetup">
+      <div class="wtb"><img src="img/logo.svg" alt="" width="14" height="14"><b>Pragmatics Adab Setup</b></div>
+      <div class="bd"><b>Choose Install Location</b>Setup will install the app in the following folder. The default folder is fine.<div class="fld">C:\Users\&hellip;\AppData\Local\Programs\&hellip;</div></div>
+      <div class="bt"><i style="left:16px;width:76px">Back</i><i id="wInst" style="left:236px;width:84px">Install</i><i style="left:330px;width:76px">Cancel</i></div>
+    </div>
+    <div class="wstart">
+      <div class="sb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="t1">Search for apps, settings, and documents</span><span class="t2">Windows Security</span></div>
+      <div class="pin"><div><i></i>Edge</div><div><i></i>Word</div><div><i></i>Photos</div><div><i></i>Settings</div><div><i></i>Mail</div><div><i></i>Calendar</div><div><i></i>Store</div><div><i></i>Files</div></div>
+      <div class="res">Best match<div class="row" id="wSecRes"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b5cad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div>Windows Security<small>App</small></div></div></div>
+    </div>
+    <div class="wtask"><i class="win" id="wStartBtn"></i><i></i><i></i><i></i><i></i></div>
+    <div class="tcur" id="wCur"></div>
+  </div>
+  <div id="hint"></div>
+
+  <div id="help"></div>
+  <div id="bar">
+    <button class="btn" id="prev" aria-label="Previous slide">&larr;</button>
+    <span id="count"></span>
+    <button class="btn" id="next" aria-label="Next slide">&rarr;</button>
+    <span class="sep"></span>
+    <button class="btn" id="reset"></button>
+    <span class="sep"></span>
+    <button class="btn w" data-w="360" aria-pressed="false">360</button>
+    <button class="btn w" data-w="390" aria-pressed="true">390</button>
+    <button class="btn w" data-w="430" aria-pressed="false">430</button>
+    <span class="sep"></span>
+    <button class="btn lang" data-l="en" aria-pressed="true">EN</button>
+    <button class="btn lang" data-l="id" aria-pressed="false">ID</button>
+    <span class="sep"></span>
+    <button class="btn" id="kbt" aria-pressed="true"></button>
+    <button class="btn" id="fs"></button>
+  </div>
+  <div id="progress"></div>
+</div>
+
+<script>
+// Where the phone simulator loads the app from.
+// Default: the copy in the "app" folder next to this file (works offline).
+// To use the live site instead, open this page as  index.html?app=https://your-site/
+var APP = new URLSearchParams(location.search).get('app') || 'app/index.html';
+
+var SITE = 'https://susihertiafriani.radenfatah.ac.id';
+
+var SLIDES = [
+  { right:'sim',
+    kicker:{en:'Live demo',id:'Demo langsung'},
+    title:{en:'Pragmatics for Adab-Based Digital Communication',id:'Pragmatik untuk Komunikasi Digital Berbasis Adab'}, long:true,
+    sub:{en:'From the website to your phone',id:'Dari situs web ke ponsel Anda'},
+    bullets:{en:[],id:[]},
+    hint:{en:'This is the real web app, in a phone frame',id:'Ini aplikasi web yang asli, di bingkai ponsel'} },
+  { right:'qr', site:true,
+    kicker:{en:'Part 1 · Get the app',id:'Bagian 1 · Dapatkan aplikasi'},
+    title:{en:'Start at the website',id:'Mulai dari situs web'},
+    bullets:{
+      en:['Open susihertiafriani.radenfatah.ac.id','On a computer: press “Download for Windows”','On a phone: press “Open the web app”'],
+      id:['Buka susihertiafriani.radenfatah.ac.id','Di komputer: tekan “Unduh untuk Windows”','Di ponsel: tekan “Buka aplikasi web”']},
+    qr:{en:['Scan with your phone camera','It opens the same website.'],
+        id:['Pindai dengan kamera ponsel','Membuka situs web yang sama.']},
+    hint:{en:'Scan it now, or type the address',id:'Pindai sekarang, atau ketik alamatnya'} },
+  { right:'win',
+    kicker:{en:'Part 1 · Windows',id:'Bagian 1 · Windows'},
+    title:{en:'Install on Windows',id:'Pasang di Windows'},
+    bullets:{
+      en:['Press the download button. It opens Zenodo, where you get the .exe file','Double-click the file. If a blue “Windows protected your PC” screen appears: More info, then Run anyway','Press Install. The default folder is fine, and no administrator rights are needed','Start from the desktop shortcut or the Start menu'],
+      id:['Tekan tombol unduh. Tombol ini membuka Zenodo, tempat Anda mengambil berkas .exe','Klik dua kali berkas itu. Jika muncul layar biru “Windows protected your PC”: More info, lalu Run anyway','Tekan Install. Folder bawaan sudah cukup, dan hak administrator tidak diperlukan','Mulai dari pintasan di desktop atau menu Start']},
+    hint:{en:'The installer is not code-signed, so Windows warns',id:'Pemasang belum ditandatangani, jadi Windows memberi peringatan'} },
+  { right:'wanim', anim:'w1',
+    kicker:{en:'Part 1 · Windows warning',id:'Bagian 1 · Peringatan Windows'},
+    title:{en:'If Windows says “protected your PC”',id:'Jika Windows menulis “protected your PC”'},
+    bullets:{
+      en:['Double-click the downloaded .exe file','A blue screen appears. Select “More info”','Select “Run anyway”','The installer opens. Select Install'],
+      id:['Klik dua kali berkas .exe yang diunduh','Layar biru muncul. Pilih “More info”','Pilih “Run anyway”','Pemasang terbuka. Pilih Install']},
+    hint:{en:'This is normal: the installer is not code-signed',id:'Ini wajar: pemasang belum ditandatangani secara digital'} },
+  { right:'wanim', anim:'w2',
+    kicker:{en:'Part 1 · Smart App Control',id:'Bagian 1 · Smart App Control'},
+    title:{en:'If Smart App Control blocks it',id:'Jika Smart App Control memblokir'},
+    bullets:{
+      en:['Smart App Control blocks the installer, with no “Run anyway”','Open the Start menu, type “Windows Security” and open it','Select App & browser control','Select “Smart App Control settings”','Choose Off, then run the installer again','Turn it back on after installing'],
+      id:['Smart App Control memblokir pemasang, tanpa “Run anyway”','Buka menu Start, ketik “Windows Security”, lalu buka','Pilih App & browser control','Pilih “Smart App Control settings”','Pilih Off, lalu jalankan pemasang lagi','Aktifkan kembali setelah pemasangan']},
+    hint:{en:'Or skip all this: use the web app on your PC (next slide)',id:'Atau lewati semuanya: pakai aplikasi web di PC (slide berikutnya)'} },
+  { right:'sim',
+    kicker:{en:'Part 1 · No install needed',id:'Bagian 1 · Tanpa pemasangan'},
+    title:{en:'Blocked on your PC? Use the web app',id:'Terblokir di PC? Pakai aplikasi web'},
+    bullets:{
+      en:['Open the website in Chrome or Edge','Select “Open the web app”','Use the browser’s Install option if you want an app icon','Same nine units. Only the Word export is Windows-only'],
+      id:['Buka situs web di Chrome atau Edge','Pilih “Buka aplikasi web”','Pakai opsi Install di peramban jika ingin ikon aplikasi','Sembilan unit yang sama. Hanya ekspor Word yang khusus Windows']},
+    hint:{en:'The web app, in a phone frame',id:'Aplikasi web, di bingkai ponsel'} },
+  { right:'qr',
+    kicker:{en:'Part 1 · Phone',id:'Bagian 1 · Ponsel'},
+    title:{en:'Install on your phone',id:'Pasang di ponsel Anda'},
+    bullets:{
+      en:['Android: open the website in Chrome and press “Open the web app”','On the first page, press “Install on this phone”','Or use the Chrome menu (three dots): Install app','iPhone: Safari, then Share, then Add to Home Screen','Then open it from your home screen'],
+      id:['Android: buka situs web di Chrome, tekan “Buka aplikasi web”','Di halaman pertama, tekan “Install on this phone”','Atau lewat menu Chrome (tiga titik): Install app','iPhone: Safari, lalu Bagikan, lalu Tambah ke Layar Utama','Lalu buka dari layar utama ponsel']},
+    qr:{en:['Scan to open the website','Installing happens in the phone’s own browser, so I will show it on my real phone.'],
+        id:['Pindai untuk membuka situs web','Pemasangan terjadi di peramban ponsel itu sendiri, jadi saya tunjukkan di ponsel asli.']},
+    hint:{en:'Live on my real phone',id:'Langsung di ponsel asli saya'} },
+  { right:'anim', anim:'a',
+    kicker:{en:'Part 1 · Phone, option 1',id:'Bagian 1 · Ponsel, cara 1'},
+    title:{en:'Install with the button',id:'Pasang lewat tombol'},
+    bullets:{
+      en:['Open the web app in Chrome','On the first page, press “Install on this phone”','Press “Install” in the box that appears','Open it from your home screen'],
+      id:['Buka aplikasi web di Chrome','Di halaman pertama, tekan “Install on this phone”','Tekan “Instal” pada kotak yang muncul','Buka dari layar utama ponsel']},
+    hint:{en:'Click the phone to replay',id:'Klik ponsel untuk mengulang'} },
+  { right:'anim', anim:'b',
+    kicker:{en:'Part 1 · Phone, option 2',id:'Bagian 1 · Ponsel, cara 2'},
+    title:{en:'Install from the Chrome menu',id:'Pasang lewat menu Chrome'},
+    bullets:{
+      en:['Open the web app in Chrome','Tap the three dots at the top right','Choose “Install app”','Press “Install”','Open it from your home screen'],
+      id:['Buka aplikasi web di Chrome','Ketuk tiga titik di kanan atas','Pilih “Instal aplikasi”','Tekan “Instal”','Buka dari layar utama ponsel']},
+    hint:{en:'Use this if the button is not on the page',id:'Pakai cara ini jika tombolnya tidak ada di halaman'} },
+  { right:'sim',
+    kicker:{en:'Part 2 · A look inside',id:'Bagian 2 · Melihat isinya'},
+    title:{en:'One module, one app',id:'Satu modul, satu aplikasi'},
+    bullets:{
+      en:['Nine units, each a short guided path','Field Journal and practice tools built in','Free, offline, no account'],
+      id:['Sembilan unit, masing-masing jalur belajar singkat','Field Journal dan alat latihan di dalamnya','Gratis, tanpa internet, tanpa akun']},
+    hint:{en:'Tap the phone to try it',id:'Ketuk ponsel untuk mencobanya'} },
+  { right:'sim',
+    kicker:{en:'Part 2 · Step 1',id:'Bagian 2 · Langkah 1'},
+    title:{en:'Start here',id:'Mulai di sini'},
+    bullets:{
+      en:['Continue exactly where you stopped','Nine units, one tap away','Choose your screen width: 360, 390 or 430 px'],
+      id:['Lanjut tepat di tempat Anda berhenti','Sembilan unit, satu ketukan saja','Pilih lebar layar: 360, 390, atau 430 px']},
+    hint:{en:'Scroll the first page',id:'Gulir halaman pertama'} },
+  { right:'sim',
+    kicker:{en:'Part 2 · Step 2',id:'Bagian 2 · Langkah 2'},
+    title:{en:'Open a unit',id:'Buka sebuah unit'},
+    bullets:{
+      en:['Every unit is split into stages','Scroll the stage bar to move between them','Short cards keep each idea small'],
+      id:['Setiap unit dibagi menjadi tahap','Geser bilah tahap untuk berpindah','Kartu singkat menjaga tiap gagasan tetap ringkas']},
+    hint:{en:'Pick a unit, then try the stage bar',id:'Pilih unit, lalu coba bilah tahap'} },
+  { right:'sim',
+    kicker:{en:'Part 2 · Step 3',id:'Bagian 2 · Langkah 3'},
+    title:{en:'Field Journal: adab first',id:'Field Journal: adab lebih dulu'},
+    bullets:{
+      en:['Note what you saw in real chats','Use roles or initials, such as “Lecturer A”','Leave out phone numbers, handles, photographs and screenshots','Emails, handles, phone numbers and links are flagged when you view or export'],
+      id:['Catat apa yang Anda lihat di percakapan nyata','Pakai peran atau inisial, misalnya “Dosen A”','Jangan sertakan nomor telepon, akun, foto, dan tangkapan layar','Email, akun, nomor telepon, dan tautan ditandai saat dilihat atau diekspor']},
+    hint:{en:'Open the Field Journal and start an entry',id:'Buka Field Journal dan mulai satu catatan'} },
+  { right:'sim',
+    kicker:{en:'Part 2 · Step 4',id:'Bagian 2 · Langkah 4'},
+    title:{en:'Offline, and your files',id:'Tanpa internet, dan berkas Anda'},
+    bullets:{
+      en:['After installing, it opens without internet','Entries stay on your own device','Export to PDF, Word and CSV'],
+      id:['Setelah dipasang, bisa dibuka tanpa internet','Catatan tersimpan di perangkat Anda sendiri','Ekspor ke PDF, Word, dan CSV']},
+    hint:{en:'Look for the export buttons',id:'Cari tombol ekspor'} },
+  { right:'sim', qrs:true,
+    kicker:{en:'Get it',id:'Dapatkan'},
+    title:{en:'Free for everyone',id:'Gratis untuk semua'},
+    bullets:{en:['Free. Offline. No account.'],id:['Gratis. Tanpa internet. Tanpa akun.']},
+    qa:{en:['Web app','Scan to open'],id:['Aplikasi web','Pindai untuk membuka']},
+    qb:{en:['Windows app','Scan to download'],id:['Aplikasi Windows','Pindai untuk mengunduh']},
+    hint:{en:'Questions and comments are welcome',id:'Pertanyaan dan komentar dipersilakan'} }
+];
+
+var lang = 'en', idx = 0, pw = 390, siteMode = false;
+var $ = function(id){ return document.getElementById(id); };
+var sim = $('sim');
+
+function fit(){
+  var s = Math.min(innerWidth/1920, innerHeight/1080);
+  var st = $('stage');
+  st.style.transform = 'scale(' + s + ')';
+  st.style.left = ((innerWidth - 1920*s)/2) + 'px';
+  st.style.top = ((innerHeight - 1080*s)/2) + 'px';
+}
+
+function render(){
+  var s = SLIDES[idx];
+  document.documentElement.lang = lang;
+  $('kicker').textContent = s.kicker[lang];
+  var t = $('title'); t.textContent = s.title[lang]; t.className = s.long ? 'long' : '';
+  var sub = $('sub'); sub.textContent = s.sub ? s.sub[lang] : ''; sub.style.display = s.sub ? '' : 'none';
+  var ul = $('bullets'); ul.innerHTML = ''; ul.className = (s.bullets[lang].length > 3 ? 'dense' : '') + ((s.right === 'anim' || s.right === 'wanim') ? ' anim' : '');
+  s.bullets[lang].forEach(function(b){ var li = document.createElement('li'); li.textContent = b; ul.appendChild(li); });
+  ul.style.display = s.bullets[lang].length ? '' : 'none';
+  $('qrs').style.display = s.qrs ? 'flex' : 'none';
+  if (s.qrs){
+    $('qa1').textContent = s.qa[lang][0]; $('qa2').textContent = s.qa[lang][1];
+    $('qb1').textContent = s.qb[lang][0]; $('qb2').textContent = s.qb[lang][1];
+  }
+  $('url').style.display = s.qrs ? 'block' : 'none';
+  $('siteRow').style.display = s.site ? 'block' : 'none';
+  $('openSite').textContent = lang === 'id' ? 'Buka situs web' : 'Open the website';
+  $('showSite').textContent = siteMode ? (lang === 'id' ? 'Tampilkan kode QR' : 'Show the QR code') : (lang === 'id' ? 'Tampilkan di ponsel' : 'Show in phone frame');
+  $('phoneWrap').style.display = (s.right === 'win' || s.right === 'wanim') ? 'none' : '';
+  document.body.classList.toggle('wide', s.right === 'win' || s.right === 'wanim');
+  $('winWrap').style.display = s.right === 'win' ? 'block' : 'none';
+  var isAnim = s.right === 'anim' || s.right === 'wanim';
+  $('tut').style.display = s.right === 'anim' ? 'block' : 'none';
+  $('wtut').style.display = s.right === 'wanim' ? 'block' : 'none';
+  if (isAnim){ tutText(); if (tutSlide !== idx) tutStart(s.anim); else tutMarkBullets(); } else { tutStop(); }
+  if (s.right !== 'sim') kbShow(false);
+  kbBuild(); fsLabel();
+  $('kbt').textContent = lang === 'id' ? 'Keyboard ponsel' : 'Phone keyboard';
+  $('kbt').setAttribute('aria-pressed', String(kbOn));
+  var qr = s.right === 'qr' && !(s.site && siteMode);
+  $('qrScreen').style.display = qr ? 'flex' : 'none';
+  if (qr){ $('qs1').textContent = s.qr[lang][0]; $('qs2').textContent = s.qr[lang][1]; }
+  $('hint').textContent = s.hint[lang];
+  $('count').textContent = (idx+1) + ' / ' + SLIDES.length;
+  $('progress').style.width = ((idx+1)/SLIDES.length*100) + '%';
+  $('reset').textContent = lang === 'id' ? 'Atur ulang ponsel' : 'Reset phone';
+  $('help').textContent = lang === 'id'
+    ? 'Panah kiri/kanan: ganti slide  ·  R: atur ulang ponsel  ·  O: buka situs  ·  F: layar penuh  ·  K: keyboard  ·  L: bahasa'
+    : 'Left/right arrows: change slide  ·  R: reset phone  ·  O: open website  ·  F: full screen  ·  K: keyboard  ·  L: language';
+  Array.prototype.forEach.call(document.querySelectorAll('.lang'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.l === lang)); });
+  Array.prototype.forEach.call(document.querySelectorAll('.w'), function(b){ b.setAttribute('aria-pressed', String(+b.dataset.w === pw)); });
+  document.documentElement.style.setProperty('--phone-w', pw + 'px');
+  if (location.hash !== '#' + (idx+1)) history.replaceState(null, '', '#' + (idx+1));
+}
+
+
+// ---- animated tutorials (phone Chrome + Windows) ----
+var TUT = {
+  en:{menu:['New tab','History','Downloads','Bookmarks','Install app','Share…','Find in page','Settings'],dlg:'Install app',cancel:'Cancel',inst:'Install',toast:'App installed'},
+  id:{menu:['Tab baru','Riwayat','Download','Bookmark','Instal aplikasi','Bagikan…','Temukan di halaman','Setelan'],dlg:'Instal aplikasi',cancel:'Batal',inst:'Instal',toast:'Aplikasi terpasang'}
+};
+var TM = {
+  a:{root:'tut',cur:'tCur',steps:[
+      {show:'page'},
+      {show:'page',cur:[195,434],press:'tBtn'},
+      {show:'dialog',cur:[300,446],press:'dI'},
+      {show:'home',cur:[60,330]} ]},
+  b:{root:'tut',cur:'tCur',steps:[
+      {show:'page'},
+      {show:'menu',cur:[365,30],press:'tDots'},
+      {show:'menu',cur:[250,221],hl:true},
+      {show:'dialog',cur:[300,446],press:'dI'},
+      {show:'home',cur:[60,330]} ]},
+  w1:{root:'wtut',cur:'wCur',steps:[
+      {show:'explorer',bi:0},
+      {show:'explorer',bi:0,cur:[190,186],dbl:true,press:'wFile'},
+      {show:'ss1',bi:1,cur:[184,250],press:'wMore'},
+      {show:'ss2',bi:2,cur:[389,312],press:'wRun'},
+      {show:'setup',bi:3,cur:[430,360],press:'wInst'} ]},
+  w2:{root:'wtut',cur:'wCur',steps:[
+      {show:'explorer',bi:0},
+      {show:'explorer',bi:0,cur:[190,186],dbl:true,press:'wFile'},
+      {show:'sac',bi:0},
+      {show:'start',bi:1,cur:[274,498],press:'wStartBtn'},
+      {show:'search',bi:1,cur:[350,254],press:'wSecRes'},
+      {show:'sec1',bi:2,cur:[155,298],press:'wNavApp'},
+      {show:'sec2',bi:3,cur:[350,241],press:'wSacLink'},
+      {show:'sec3',bi:4,cur:[330,298],press:'wOff'},
+      {show:'setup',bi:4,cur:[430,360],press:'wInst'},
+      {show:'setup',bi:5} ]}
+};
+var tutSlide = -1, tutStep = 0, tutTimer = null, tutMode = 'a';
+function tutText(){
+  var t = TUT[lang];
+  for (var i=0;i<8;i++) $('m'+(i+1)).textContent = t.menu[i];
+  $('dT').textContent = t.dlg; $('dC').textContent = t.cancel; $('dI').textContent = t.inst; $('tToast').textContent = t.toast;
+}
+function tutApply(){
+  var M = TM[tutMode], st = M.steps[tutStep], root = $(M.root), cur = $(M.cur);
+  Array.prototype.forEach.call(root.querySelectorAll('.press'), function(e){ e.classList.remove('press'); });
+  $('m5').classList.toggle('hl', !!st.hl);
+  root.setAttribute('data-show', st.show);
+  cur.classList.remove('tap');
+  if (st.cur){
+    cur.style.opacity = 1;
+    cur.style.transform = 'translate(' + st.cur[0] + 'px,' + st.cur[1] + 'px)';
+    var here = function(){ return TM[tutMode].steps[tutStep] === st; };
+    if (st.press){
+      setTimeout(function(){ if (here()){ cur.classList.add('tap'); $(st.press).classList.add('press'); } }, 950);
+      if (st.dbl) setTimeout(function(){ if (here()){ cur.classList.remove('tap'); void cur.offsetWidth; cur.classList.add('tap'); } }, 1500);
+    } else if (st.show === 'home'){
+      setTimeout(function(){ if (here()) cur.classList.add('tap'); }, 1500);
+    }
+  } else {
+    cur.style.opacity = 0;
+    cur.style.transform = 'translate(300px,640px)';
+  }
+  tutMarkBullets();
+}
+function tutMarkBullets(){
+  var st = TM[tutMode].steps[tutStep], bi = (st.bi !== undefined) ? st.bi : tutStep;
+  var lis = $('bullets').children;
+  for (var i=0;i<lis.length;i++) lis[i].classList.toggle('cur', i === bi);
+}
+function tutNext(){
+  var n = TM[tutMode].steps.length;
+  if (tutStep === n - 1){ tutStep = 0; } else { tutStep++; }
+  tutApply();
+  tutTimer = setTimeout(tutNext, tutStep === n - 1 ? 4200 : 3400);
+}
+function tutStart(mode){
+  clearTimeout(tutTimer);
+  tutMode = mode; tutStep = 0; tutSlide = idx;
+  var c = $(TM[mode].cur); c.style.transition = 'none';
+  tutText(); tutApply();
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.style.transition = ''; }); });
+  tutTimer = setTimeout(tutNext, 2800);
+}
+function tutStop(){ clearTimeout(tutTimer); tutSlide = -1; }
+$('tut').onclick = function(){ tutStart(tutMode); };
+$('wtut').onclick = function(){ tutStart(tutMode); };
+
+// ---- on-screen keyboard for the phone simulator ----
+var KBH = 232, kbOn = true, kbShift = false, kbLayer = 'abc', kbTimer = null;
+var KB_ABC = [['q','w','e','r','t','y','u','i','o','p'],['half','a','s','d','f','g','h','j','k','l','half'],['shift','z','x','c','v','b','n','m','back'],['sym',',','space','.','enter']];
+var KB_SYM = [['1','2','3','4','5','6','7','8','9','0'],['@','#','$','%','&','-','+','(',')','/'],['half','*','"',"'",':',';','!','?','back'],['abc',',','space','.','enter']];
+function simCmd(m){ try{ sim.contentWindow.postMessage(m, '*'); }catch(e){} }
+function kbBuild(){
+  var box = $('kbd'); box.innerHTML = '';
+  (kbLayer === 'abc' ? KB_ABC : KB_SYM).forEach(function(row){
+    var r = document.createElement('div'); r.className = 'kr';
+    row.forEach(function(k){
+      var d = document.createElement('div'); d.className = 'k'; d.dataset.k = k;
+      if (k === 'half'){ d.className += ' half'; }
+      else if (k === 'shift'){ d.className += ' sp' + (kbShift ? ' on' : ''); d.textContent = '\u21E7'; }
+      else if (k === 'back'){ d.className += ' sp'; d.textContent = '\u232B'; }
+      else if (k === 'sym'){ d.className += ' sp'; d.textContent = '?123'; }
+      else if (k === 'abc'){ d.className += ' sp'; d.textContent = 'ABC'; }
+      else if (k === 'enter'){ d.className += ' en'; d.textContent = '\u21B5'; }
+      else if (k === 'space'){ d.className += ' space'; d.textContent = lang === 'id' ? 'Indonesia' : 'English'; }
+      else { var ch = (kbLayer === 'abc' && kbShift) ? k.toUpperCase() : k; d.textContent = ch; d.dataset.ch = ch; }
+      r.appendChild(d);
+    });
+    box.appendChild(r);
+  });
+}
+function kbShow(on){
+  if (on && !kbOn) return;
+  $('kbd').classList.toggle('show', on);
+  sim.style.height = on ? 'calc(100% - ' + KBH + 'px)' : '100%';
+  if (on) setTimeout(function(){ simCmd({simcmd:'fit'}); }, 280);
+}
+function kbFlash(k){
+  var el = $('kbd').querySelector('[data-k="' + k + '"]');
+  if (!el) return;
+  el.classList.add('kp'); setTimeout(function(){ el.classList.remove('kp'); }, 140);
+}
+function kbPress(k){
+  kbFlash(k);
+  if (k === 'shift'){ kbShift = !kbShift; kbBuild(); return; }
+  if (k === 'sym'){ kbLayer = 'sym'; kbBuild(); return; }
+  if (k === 'abc'){ kbLayer = 'abc'; kbBuild(); return; }
+  if (k === 'back'){ simCmd({simcmd:'back'}); return; }
+  if (k === 'enter'){ simCmd({simcmd:'enter'}); return; }
+  if (k === 'half') return;
+  var ch = k === 'space' ? ' ' : ((kbLayer === 'abc' && kbShift) ? k.toUpperCase() : k);
+  simCmd({simcmd:'type', text: ch});
+  if (kbShift && kbLayer === 'abc'){ kbShift = false; kbBuild(); }
+}
+$('kbd').addEventListener('mousedown', function(e){ e.preventDefault(); });
+$('kbd').addEventListener('click', function(e){ var t = e.target.closest('.k'); if (t) kbPress(t.dataset.k); });
+window.addEventListener('message', function(e){
+  var m = e.data;
+  if (!m || m.sim !== 1 || e.source !== sim.contentWindow) return;
+  if (m.t === 'kb'){
+    clearTimeout(kbTimer);
+    if (m.show) kbShow(true); else kbTimer = setTimeout(function(){ kbShow(false); }, 250);
+  } else if (m.t === 'key'){
+    var key = m.key, id = null;
+    if (key === 'Backspace') id = 'back'; else if (key === 'Enter') id = 'enter'; else if (key === ' ') id = 'space';
+    else if (key && key.length === 1) id = key.toLowerCase();
+    if (id) kbFlash(id);
+    if (key === 'Shift'){ kbShift = true; kbBuild(); }
+    else if (kbShift && key && key.length === 1){ kbShift = false; kbBuild(); }
+  }
+});
+
+// ---- full screen ----
+function fsToggle(){
+  var d = document;
+  if (d.fullscreenElement){ d.exitFullscreen(); }
+  else if (d.documentElement.requestFullscreen){ d.documentElement.requestFullscreen().catch(function(){}); }
+}
+function fsLabel(){ $('fs').textContent = document.fullscreenElement ? (lang === 'id' ? 'Keluar layar penuh' : 'Exit full screen') : (lang === 'id' ? 'Layar penuh' : 'Full screen'); }
+document.addEventListener('fullscreenchange', function(){ fsLabel(); fit(); });
+
+function go(n){ idx = Math.max(0, Math.min(SLIDES.length-1, n)); if (siteMode && !SLIDES[idx].site){ siteMode = false; resetPhone(); } render(); }
+function resetPhone(){ kbShow(false); sim.src = APP; }
+
+$('prev').onclick = function(){ go(idx-1); };
+$('next').onclick = function(){ go(idx+1); };
+$('fs').onclick = fsToggle;
+$('kbt').onclick = function(){ kbOn = !kbOn; if (!kbOn) kbShow(false); render(); };
+$('reset').onclick = function(){ siteMode = false; resetPhone(); render(); };
+$('showSite').onclick = function(){ siteMode = !siteMode; if (siteMode) sim.src = SITE; else resetPhone(); render(); };
+Array.prototype.forEach.call(document.querySelectorAll('.lang'), function(b){ b.onclick = function(){ lang = b.dataset.l; render(); }; });
+Array.prototype.forEach.call(document.querySelectorAll('.w'), function(b){ b.onclick = function(){ pw = +b.dataset.w; render(); resetPhone(); }; });
+
+document.addEventListener('keydown', function(e){
+  var k = e.key;
+  if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx+1); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx-1); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(SLIDES.length-1);
+  else if (k === 'r' || k === 'R') resetPhone();
+  else if (k === 'f' || k === 'F') fsToggle();
+  else if (k === 'k' || k === 'K') { kbOn = !kbOn; if (!kbOn) kbShow(false); render(); }
+  else if (k === 'o' || k === 'O') window.open(SITE, '_blank', 'noopener');
+  else if (k === 'l' || k === 'L') { lang = lang === 'en' ? 'id' : 'en'; render(); }
+});
+
+var idleT;
+function wake(){ $('bar').classList.remove('idle'); $('help').classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(function(){ $('bar').classList.add('idle'); $('help').classList.add('idle'); }, 4000); }
+document.addEventListener('mousemove', wake);
+document.addEventListener('keydown', wake);
+
+addEventListener('resize', fit);
+addEventListener('hashchange', function(){ var n = parseInt((location.hash||'').slice(1),10); if (n>=1 && n<=SLIDES.length && n-1!==idx){ idx=n-1; render(); } });
+var h = parseInt((location.hash || '').slice(1), 10);
+if (h >= 1 && h <= SLIDES.length) idx = h - 1;
+fit(); render(); resetPhone(); wake();
+</script>
+</body>
+</html>
