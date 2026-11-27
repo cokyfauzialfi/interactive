@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Read the decision twice, sort every reviewer comment, and build a calm response letter. Your text stays on your device.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151c26" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="R2 Desk">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Reviewer 2 Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --surface-2:#eaeef3; --field:#f8f9fb;
+  --ink:#161f2a; --ink-2:#435063; --ink-3:#717d8f; --line:#d6dce5; --line-2:#bfc8d4;
+  --accent:#2445c4; --accent-ink:#ffffff; --accent-soft:#e5eafb;
+  --red:#b0232c; --red-soft:#fbe7e8; --amber:#8a6100; --amber-soft:#f9efd6;
+  --teal:#0c7365; --teal-soft:#ddf2ee; --violet:#673db0; --violet-soft:#eee6fa;
+  --ok:#1d7a3e; --shadow:0 1px 2px rgba(22,31,42,.06),0 6px 18px rgba(22,31,42,.05);
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e131a; --surface:#151c26; --surface-2:#1b2431; --field:#111821;
+  --ink:#e6ebf2; --ink-2:#aab4c2; --ink-3:#7b8798; --line:#283242; --line-2:#364254;
+  --accent:#8ea4ff; --accent-ink:#0e131a; --accent-soft:#1d2850;
+  --red:#ff8d93; --red-soft:#3a1c20; --amber:#f0c25e; --amber-soft:#372c12;
+  --teal:#5fd2bf; --teal-soft:#113530; --violet:#c3a5ff; --violet-soft:#291f44;
+  --ok:#6fd393; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e131a; --surface:#151c26; --surface-2:#1b2431; --field:#111821;
+  --ink:#e6ebf2; --ink-2:#aab4c2; --ink-3:#7b8798; --line:#283242; --line-2:#364254;
+  --accent:#8ea4ff; --accent-ink:#0e131a; --accent-soft:#1d2850;
+  --red:#ff8d93; --red-soft:#3a1c20; --amber:#f0c25e; --amber-soft:#372c12;
+  --teal:#5fd2bf; --teal-soft:#113530; --violet:#c3a5ff; --violet-soft:#291f44;
+  --ok:#6fd393; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:var(--cond);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.mono{font-family:var(--mono)}
+
+/* masthead */
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-block:14px;flex-wrap:wrap}
+.stamp{font:600 13px/1 var(--mono);color:var(--red);border:2px solid var(--red);border-radius:4px;padding:6px 6px 5px;transform:rotate(-7deg);letter-spacing:.04em;flex:none}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand h1{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.brand small{display:block;font:400 12.5px/1.3 var(--sans);color:var(--ink-3);margin-top:2px}
+.top .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:var(--field);border-radius:999px;padding:5px 12px 5px 10px;font-size:12.5px;color:var(--ink-2)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.privacy{background:var(--surface);border-bottom:1px solid var(--line)}
+.privacy .wrap{padding-block:14px 18px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.privacy h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.privacy p{font-size:13.5px;color:var(--ink-2);max-width:60ch}
+.privclose{grid-column:1/-1;font-size:13px}
+
+/* steps */
+.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.steps .wrap{display:flex;gap:4px;padding-block:8px;overflow-x:auto;scrollbar-width:none}
+.step{display:flex;align-items:center;gap:9px;border:0;background:none;border-radius:8px;padding:7px 12px 7px 8px;white-space:nowrap;color:var(--ink-2);flex:none}
+.step .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--mono);border:1.5px solid var(--line-2);color:var(--ink-3)}
+.step b{font:600 14px/1.1 var(--cond);letter-spacing:.01em;display:block}
+.step i{font:normal 11.5px/1.2 var(--mono);color:var(--ink-3);display:block;margin-top:2px}
+.step:hover{background:var(--surface-2)}
+.step[aria-current="step"]{background:var(--surface);box-shadow:var(--shadow);color:var(--ink)}
+.step[aria-current="step"] .n{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.step.done .n{border-color:var(--accent);color:var(--accent)}
+
+/* views */
+main.wrap{padding-block:28px 48px}
+.view{display:grid;gap:22px}
+.stephead{display:grid;gap:6px;max-width:78ch}
+.kicker{font:600 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stephead h2{font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-.015em}
+.lede{color:var(--ink-2);font-size:15.5px;max-width:68ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hint{font-size:13px;color:var(--ink-3)}
+.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:7px;line-height:1.2}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:7px}
+.btn.ai{border-color:var(--violet);color:var(--violet);background:var(--violet-soft)}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.55;cursor:default}
+.linkbtn{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-size:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.field{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:9px 11px;font-size:14.5px;line-height:1.5;resize:vertical;min-width:0}
+.field:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+textarea.field{min-height:72px;display:block}
+textarea.paste{min-height:260px;font:13.5px/1.6 var(--mono)}
+label.lab{display:grid;gap:5px;font-size:12.5px;font-weight:500;color:var(--ink-2);min-width:0}
+
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1.5px dashed var(--amber);background:var(--amber-soft);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:14px}
+.banner strong{color:var(--amber);font-family:var(--cond);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.banner p{flex:1;min-width:200px}
+
+.cid{font:600 12.5px/1 var(--mono);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:4px 6px;white-space:nowrap}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+.prio{font:600 11px/1 var(--mono);letter-spacing:.03em;border-radius:4px;padding:4px 6px;white-space:nowrap}
+.p0{background:var(--violet);color:var(--surface)}
+.p1{background:var(--red-soft);color:var(--red)}
+.p2{background:var(--teal-soft);color:var(--teal)}
+.p3{background:var(--amber-soft);color:var(--amber)}
+.p4{background:var(--surface-2);color:var(--ink-3)}
+
+/* paste list */
+.plist{display:grid;gap:10px}
+.pitem{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
+.pmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pmeta .spacer{flex:1}
+.pmeta select{border:1px solid var(--line);border-radius:6px;background:var(--field);padding:4px 6px;font-size:13px}
+.decision summary{cursor:pointer;font-weight:500}
+.decision pre{white-space:pre-wrap;font:13px/1.55 var(--mono);color:var(--ink-2);margin:10px 0 0;max-height:280px;overflow:auto}
+
+/* read */
+.readcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.reading{display:grid;gap:18px}
+.reading h3{font-size:17px;margin-bottom:8px;display:flex;gap:8px;align-items:baseline}
+.reading .rc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.reading .rc p{white-space:pre-wrap;max-width:68ch}
+.lockcard{display:grid;gap:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+.clock{font:600 30px/1 var(--mono);letter-spacing:-.02em}
+.clock small{font:500 13px/1 var(--sans);color:var(--ink-3);letter-spacing:0;margin-left:6px}
+.invite{font-family:var(--cond);font-size:19px;font-weight:600;line-height:1.3;border-left:3px solid var(--accent);padding-left:12px}
+
+/* lock */
+.lock{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.lock .ico{font:600 14px/1 var(--mono);color:var(--amber);border:2px solid var(--amber);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;flex:none}
+.lock div.t{flex:1;min-width:220px}
+.lock p{font-size:13.5px;color:var(--ink-2);margin-top:3px;max-width:70ch}
+.dim{opacity:.38;filter:saturate(.4);user-select:none}
+
+/* triage */
+.summary{display:grid;gap:14px}
+.tally{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+.tally div{display:flex;align-items:baseline;gap:6px;font-size:13.5px;color:var(--ink-2)}
+.tally b{font:600 24px/1 var(--mono);color:var(--ink)}
+.tally .red b{color:var(--red)} .tally .amber b{color:var(--amber)} .tally .teal b{color:var(--teal)} .tally .muted b{color:var(--ink-3)}
+.sigs{display:grid;gap:6px}
+.sigline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+.sig{font:600 12px/1 var(--mono);background:var(--violet-soft);color:var(--violet);border:1px solid var(--violet);border-radius:999px;padding:3px 8px}
+.suggest{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;background:var(--violet-soft);border-radius:8px;padding:8px 10px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;font-size:13px;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--line-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.aiwrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aiwrap .hint{max-width:46ch}
+.tgrid{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.thead,.trow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
+.thead>div{padding:10px 14px;font:600 11.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);background:var(--surface-2);border-bottom:1px solid var(--line)}
+.thead>div+div{border-left:1px solid var(--line)}
+.trow{border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.trow>.cell{padding:14px;min-width:0;display:grid;gap:10px;align-content:start}
+.trow>.cell+.cell{border-left:1px solid var(--line)}
+.trow[data-type="problem"]>.cell:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.trow[data-type="preference"]>.cell:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.trow[data-type="misreading"]>.cell:first-child{box-shadow:inset 4px 0 0 var(--teal)}
+.rowmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.q{margin:0;white-space:pre-wrap;font-size:14.5px;line-height:1.55;color:var(--ink);max-width:68ch}
+.q.clamp{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.sorters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--ink-2)}
+.chip.t-problem.on{background:var(--red-soft);border-color:var(--red);color:var(--red);font-weight:600}
+.chip.t-preference.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber);font-weight:600}
+.chip.t-misreading.on{background:var(--teal-soft);border-color:var(--teal);color:var(--teal);font-weight:600}
+.sigsel{border:1px solid var(--line-2);border-radius:999px;background:var(--surface);padding:4px 8px;font-size:12.5px;color:var(--violet)}
+.clabel{font:600 11.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.trow .clabel{display:none}
+.aibox{grid-column:1/-1;margin:0 14px 14px;border:1px solid var(--violet);background:var(--violet-soft);border-radius:10px;padding:12px 14px;display:grid;gap:8px;font-size:14px}
+.aibox .h{font:600 11.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--violet)}
+.aibox dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0}
+.aibox dt{color:var(--ink-3);font-size:13px}
+.aibox dd{margin:0}
+.aibox ul{margin:0;padding-left:18px}
+.note{font-size:13px;color:var(--red)}
+
+/* letter */
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.lmain{display:grid;gap:16px;min-width:0}
+.lmain h3.grp{font-size:20px;margin-top:10px;display:flex;align-items:center;gap:10px}
+.lmain h3.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fields .wide{grid-column:1/-1}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.lcard .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lcard .head h4{margin:0;font:600 15px/1.2 var(--cond)}
+.lcard .q{border-left:3px solid var(--line-2);padding-left:12px;color:var(--ink-2);font-style:italic}
+.carry{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;margin:0;font-size:13.5px;background:var(--surface-2);border-radius:8px;padding:9px 12px}
+.carry dt{color:var(--ink-3);font-family:var(--mono);font-size:12px;padding-top:1px}
+.carry dd{margin:0}
+.stancehint{font-size:13px;color:var(--ink-2)}
+.wherebox{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.flags{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.flags li{font-size:13px;display:flex;gap:7px;align-items:baseline;color:var(--ink-2)}
+.flags li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none;transform:translateY(-1px)}
+.flags li.tone::before{background:var(--red)}
+.flags li.ok{color:var(--ok)} .flags li.ok::before{background:var(--ok)}
+.laside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);display:grid;gap:14px;max-height:calc(100vh - 90px);overflow:auto;padding-bottom:4px}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.big{font:600 34px/1 var(--mono)}
+.big span{font:500 14px/1 var(--sans);color:var(--ink-3)}
+.bar{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.todo li{display:flex;gap:8px;align-items:baseline}
+.ok{color:var(--ok);font-size:13.5px}
+.exp{display:grid;gap:8px}
+.exp .row .btn{flex:1;justify-content:center}
+.preview{white-space:pre-wrap;font:12.5px/1.55 var(--mono);color:var(--ink-2);margin:8px 0 0;max-height:420px;overflow:auto}
+details.acard summary{cursor:pointer;font-weight:500}
+
+.navrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.empty{text-align:left;display:grid;gap:10px;justify-items:start}
+footer{border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-block:18px 26px;font-size:12.5px;color:var(--ink-3);display:grid;gap:4px}
+footer i{font-style:italic}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);border-radius:10px;padding:10px 14px;font-size:14px;display:flex;gap:14px;align-items:center;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+#toast .linkbtn{color:var(--surface);font-weight:600}
+#copyfb{position:fixed;inset:0;background:rgba(10,14,20,.45);display:grid;place-items:center;z-index:30;padding:16px}
+#copyfb .card{width:min(720px,100%);display:grid;gap:10px}
+#copyfb textarea{min-height:320px;font:12.5px/1.5 var(--mono)}
+
+@media (max-width:980px){
+  .lgrid{grid-template-columns:minmax(0,1fr)}
+  .laside{position:static;max-height:none;overflow:visible}
+  .readcols{grid-template-columns:minmax(0,1fr)}
+  .lockcard{position:static}
+}
+@media (max-width:860px){
+  .thead{display:none}
+  .trow{grid-template-columns:minmax(0,1fr)}
+  .trow>.cell+.cell{border-left:0;border-top:1px dashed var(--line)}
+  .trow .clabel{display:block}
+  .brand small{display:none}
+}
+@media (max-width:600px){
+  /* 16px inputs stop iPhones zooming in on focus; bigger touch targets */
+  .field,.pmeta select,.sigsel{font-size:16px}
+  textarea.paste{min-height:200px;font-size:14px}
+  main.wrap{padding-block:20px 40px}
+  .view{gap:18px}
+  .card,.lcard,.acard{padding:14px}
+  .top .wrap{gap:10px;padding-block:12px}
+  .brand h1{font-size:19px}
+  .stamp{font-size:12px}
+  .privacy .wrap{gap:12px;padding-block:12px 14px}
+  .steps .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding-block:6px}
+  .step{flex-direction:column;gap:4px;padding:6px 2px;justify-content:center;white-space:normal}
+  .step b{font-size:12.5px;text-align:center}
+  .step i{display:none}
+  .btn{padding:10px 14px}
+  .btn.small{padding:8px 12px}
+  .chip{padding:7px 12px;font-size:13.5px}
+  .sigsel{padding:6px 10px}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;padding:9px 4px;font-size:13px}
+  .reading .rc{grid-template-columns:minmax(0,1fr);gap:4px}
+  .tally{gap:6px 16px}
+  .tally b{font-size:20px}
+  .trow>.cell{padding:12px}
+  .aibox{margin:0 12px 12px}
+  .pmeta .spacer{flex-basis:100%;height:0}
+  .navrow .btn{flex:1;justify-content:center}
+  .banner{flex-direction:column;align-items:flex-start;gap:8px}
+  .banner p{min-width:0}
+  .lcard{scroll-margin-top:70px}
+  #toast{left:16px;right:16px;transform:none;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="stamp" aria-hidden="true">R#2</span>
+      <div><h1>Reviewer 2 Desk</h1><small>Read the decision twice, sort every comment, answer them all.</small></div>
+    </div>
+    <span class="spacer"></span>
+    <button class="btn small" id="installBtn" hidden>Install the app</button>
+    <button class="pill" id="privBtn" aria-expanded="true" aria-controls="priv"><span class="dot"></span>Kept in this browser</button>
+  </div>
+</header>
+<section class="privacy" id="priv">
+  <div class="wrap">
+    <div><h3>Where your text goes</h3><p>Everything you paste and write is kept in this browser on this device only. It is not uploaded, and nobody who opens this page can see it. <b>Clear everything</b> on step 1 deletes it.</p></div>
+    <div id="privAi"><h3>When Claude is used</h3><p>Only when you press a purple <b>✦</b> button. That sends the comment text (and, for a tone check, your draft reply) to Claude on your own Claude account, after you allow it. Your notes from the first read are never sent or exported.</p></div>
+    <div><h3>Before you paste</h3><p>Many journals ask authors to keep review reports confidential. Keeping them in this browser is fine; sending them to an AI is your call. Check your journal's policy, and remove names or IDs if you prefer.</p></div>
+    <div class="privclose"><button class="linkbtn" id="privHide">Hide this</button></div>
+  </div>
+</section>
+<nav class="steps" aria-label="Steps"><div class="wrap" id="steps"></div></nav>
+<main class="wrap" id="view"></main>
+<footer>
+  <div class="wrap">
+    <p>Steps follow Wang, X. (2026). <i>Making Reviewer 2 your thought partner.</i> Teachers College Record, which cites Philip &amp; Winton (2025) on reading twice and Harris (2015) on reading across reviewers.</p>
+    <p>A companion to the DR COKY video <i>The Trial of Reviewer 2</i>. Not linked to any journal. It does not write your paper for you; it helps you answer the people who read it.</p>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+"use strict";
+/* ---------- state ---------- */
+const KEY = 'r2desk.v1';
+const OPENING = 'Thank you for the opportunity to revise our manuscript, and thank you to the reviewers for their careful reading. Below we answer each comment in turn. The reviewers’ comments are quoted, and our responses follow. Page and line numbers refer to the revised manuscript.';
+const blank = () => ({v:1, step:'paste', raw:'', decision:'', found:true, comments:[], pastedAt:null, lockSkipped:false, vent:'', example:false,
+  title:'', msid:'', editorName:'', opening:'', order:'letter', aiSame:null});
+let S = load();
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1 && Array.isArray(s.comments)) return Object.assign(blank(), s); } catch (e) {}
+  return blank();
+}
+let saveT;
+function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); }
+function saveNow(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const TYPES = {
+  problem:    {label:'Real problem', hint:'Something in the paper needs to change.'},
+  preference: {label:'Preference',   hint:'A different taste or approach. Weigh it; you may keep yours, with a reason.'},
+  misreading: {label:'Misreading',   hint:'The paper already does this, or says otherwise. One clear sentence, and make the passage easier to find.'}
+};
+const STANCES = {agree:'Agree', partly:'Partly agree', disagree:'Disagree', clarify:'Clarify'};
+const STANCE_HINT = {
+  agree:'Say what changed and where.',
+  partly:'Show how you met the concern. For the part you did not do, give your reason.',
+  disagree:'Three steps: what they ask and why it makes sense · what the paper would lose · what you offer back.',
+  clarify:'They read it differently. One clear sentence, then make the passage easier to read.'
+};
+const DEF_STANCE = {problem:'agree', preference:'partly', misreading:'clarify'};
+const PRIO = ['Top · two reviewers', 'Real problem', 'One clear sentence', 'Weigh it', 'Not sorted yet'];
+
+/* ---------- helpers ---------- */
+function h(tag, props, ...kids){
+  const el = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'value') el.value = v;
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(3)) { if (c == null || c === false) continue; el.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return el;
+}
+function appendAll(el, ...kids){ for (const c of kids.flat(3)) if (c != null && c !== false && c !== '') el.append(c); return el; }
+const uid = () =>Math.random().toString(36).slice(2, 9);
+function newC(who, text, o){ return Object.assign({id:uid(), who, text, overall:false, minor:false, concern:'', type:'', sig:'', plan:'', stance:'', where:'', reply:'', ai:null, tone:null}, o || {}); }
+function whoRank(w){ if (w === 'Editor') return 0; const m = /(\d+)/.exec(w || ''); return m ? +m[1] : 99; }
+function ordered(){ return S.comments.map((c, i) => ({c, i})).sort((a, b) => whoRank(a.c.who) - whoRank(b.c.who) || a.i - b.i).map(x => x.c); }
+function labelMap(){
+  const m = {}, cnt = {};
+  for (const c of ordered()) {
+    const r = whoRank(c.who), pre = c.who === 'Editor' ? 'E' : 'R' + (r === 99 ? '?' : r);
+    let n = 0; if (!c.overall) { cnt[c.who] = (cnt[c.who] || 0) + 1; n = cnt[c.who]; }
+    m[c.id] = {short: pre + '.' + n, n, head: c.overall ? 'General comment' : (c.who === 'Editor' ? 'Editor, comment ' + n : 'Comment ' + (r === 99 ? '?' : r) + '.' + n)};
+  }
+  return m;
+}
+function sigCross(sig){ return new Set(S.comments.filter(c => c.sig === sig).map(c => c.who)).size >= 2; }
+function prioOf(c){ if (c.sig && sigCross(c.sig)) return 0; return ({problem:1, misreading:2, preference:3})[c.type] ?? 4; }
+function nextSig(){ const used = new Set(S.comments.map(c => c.sig)); for (const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') if (!used.has(L)) return L; return 'Z'; }
+function fmtLeft(ms){ let hh = Math.floor(ms / 36e5), mm = Math.ceil((ms % 36e5) / 6e4); if (mm === 60) { hh++; mm = 0; } return hh + ' h ' + mm + ' min'; }
+function lockLeft(){ if (S.example || S.lockSkipped || !S.pastedAt) return 0; return Math.max(0, S.pastedAt + 864e5 - Date.now()); }
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const lcf = s => s && !/^[A-Z]{2,}/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const trimDot = s => (s || '').trim().replace(/[.\s]+$/, '');
+const sentence = s => { s = (s || '').trim(); if (!s) return s; s = cap(s); return /[.!?)]$/.test(s) ? s : s + '.'; };
+function grow(t){ t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 900) + 'px'; }
+
+/* ---------- parser ---------- */
+const WORDNUM = {one:1, two:2, three:3, four:4, five:5, first:1, second:2, third:3, fourth:4};
+const RE_REV = /^(?:comments?\s+(?:from|of|by)\s+(?:the\s+)?)?(?:reviewer|referee)\s*[:#]?\s*(?:no\.?\s*|number\s*)?(\d{1,2}|[a-d]|one|two|three|four|five|first|second|third|fourth)?\b\s*(?:'s)?\s*(?:\([^)]{0,40}\))?\s*(?:comments?|report|remarks|review)?(?:\s+(?:to|for)\s+(?:the\s+)?(?:authors?|editors?))?\s*(?:\([^)]{0,40}\))?\s*[:.—]?\s*(.*)$/i;
+const RE_ED = /^(?:comments?\s+(?:from|of|by)\s+(?:the\s+)?)?(?:(?:associate|academic|handling|guest|section|deputy|managing)\s+)?editor(?:'s|s'|ial)?\b\s*(?:\([^)]{0,40}\))?\s*(?:comments?|remarks|decision|notes?)?(?:\s+(?:to|for)\s+(?:the\s+)?authors?)?\s*[:.—]?\s*(.*)$/i;
+function headerOf(line){
+  const t = line.trim().replace(/^[#*_>\s]+/, '').replace(/[*_\s]+$/, '');
+  if (!t) return null;
+  for (const [re, kind] of [[RE_REV, 'rev'], [RE_ED, 'ed']]) {
+    const m = t.match(re); if (!m) continue;
+    const rest = (kind === 'rev' ? m[2] : m[1]) || '';
+    const prefix = t.slice(0, t.length - rest.length);
+    if (prefix.length > 70) continue;
+    if (rest && !/[:—]\s*$/.test(prefix)) continue;
+    if (kind === 'ed') return {who:'Editor', rest};
+    const id = m[1]; let num = null;
+    if (id) num = /^\d+$/.test(id) ? +id : (WORDNUM[id.toLowerCase()] || (id.toUpperCase().charCodeAt(0) - 64));
+    return {who: num ? 'Reviewer ' + num : 'Reviewer', rest};
+  }
+  return null;
+}
+const RE_SUB = /^\s*(?:[#*_]+\s*)?(?:major|minor|general|specific|other|additional|small|detailed)\s+(?:comments?|issues?|points?|concerns?|revisions?|remarks|suggestions?)\s*[:.]?\s*[*_]*\s*$/i;
+const RE_NUM = /^\s*(?:\(?(\d{1,2})[.)](?!\d)\s*|(?:comment|point|issue|concern|query|q)\s*#?\s*(\d{1,2})\s*[:.)–—-]?\s*)/i;
+const RE_BUL = /^\s*[•▪●◦‣–*-]\s+/;
+const RE_LET = /^\s*\(?(?:[a-h]|i{1,3}|iv|vi{0,3})\)\s+/i;
+const RE_JUNK = /^(dear\b|sincerely|best regards|kind regards|warm regards|regards|best wishes|with best wishes|yours (sincerely|faithfully|truly)|thank you\.?$|thanks\.?$)/i;
+function tidy(t){ return t.replace(/[ \t]+\n/g, '\n').replace(/([^\n.:;!?])\n(?=[a-z(])/g, '$1 ').replace(/\n{3,}/g, '\n\n').trim(); }
+function splitItems(body, who){
+  // split at "Major comments" / "Minor comments" headings; each block finds its own list style
+  const blocks = [{lines:[], minor:false, first:true}];
+  for (const l of body.split('\n')) {
+    if (RE_SUB.test(l)) { blocks.push({lines:[], minor: /minor|small/i.test(l), first:false}); continue; }
+    blocks[blocks.length - 1].lines.push(l);
+  }
+  const out = [];
+  for (const b of blocks) {
+    const items = splitBlock(b.lines, who, b.minor, b.first);
+    // one summary paragraph before "Major comments" is the reviewer's general comment
+    if (b.first && blocks.length > 1 && items.length === 1) items[0].overall = true;
+    out.push(...items);
+  }
+  return out;
+}
+function splitBlock(lines, who, minor, first){
+  let num = 0, bul = 0, let_ = 0;
+  for (const l of lines) { if (RE_NUM.test(l)) num++; else if (RE_BUL.test(l)) bul++; else if (RE_LET.test(l)) let_++; }
+  const mode = num >= 2 ? RE_NUM : bul >= 2 ? RE_BUL : let_ >= 2 ? RE_LET : null;
+  const chunks = [];
+  if (!mode) {
+    let buf = [];
+    const flush = () => { if (buf.length) chunks.push({t: buf.join('\n'), lead:false}); buf = []; };
+    for (const l of lines) { if (!l.trim()) { flush(); continue; } buf.push(l); }
+    flush();
+  } else {
+    let cur = {lines:[], lead:true}; chunks.push(cur);
+    for (const l of lines) {
+      if (mode.test(l)) { cur = {lines:[l.replace(mode, '')], lead:false}; chunks.push(cur); continue; }
+      cur.lines.push(l);
+    }
+    for (const c of chunks) c.t = c.lines.join('\n');
+  }
+  const out = [];
+  for (const c of chunks) {
+    const t = tidy((c.t || '').replace(/^\s*(?:comments?|remarks)\s+(?:to|for)\s+(?:the\s+)?authors?\s*:\s*/i, ''));
+    if (t.length < 25) continue;
+    if (RE_JUNK.test(t) && t.length < 90) continue;
+    if (c.lead && mode && t.length < 60) continue;
+    out.push(newC(who, t, {minor, overall: !!c.lead && !!mode && first}));
+  }
+  return out;
+}
+function parseLetter(raw){
+  const lines = raw.replace(/\r\n?/g, '\n').replace(/ /g, ' ').split('\n');
+  const sections = [{who:null, lines:[]}]; let maxN = 0;
+  for (const line of lines) {
+    const hd = headerOf(line);
+    if (hd) {
+      let who = hd.who;
+      if (who === 'Reviewer') who = 'Reviewer ' + (maxN + 1);
+      const m = /\d+/.exec(who); if (m) maxN = Math.max(maxN, +m[0]);
+      sections.push({who, lines: hd.rest ? [hd.rest] : []});
+      continue;
+    }
+    sections[sections.length - 1].lines.push(line);
+  }
+  if (sections.length === 1) return {comments: splitItems(sections[0].lines.join('\n'), 'Reviewer 1'), decision:'', found:false};
+  const out = [];
+  for (const s of sections.slice(1)) out.push(...splitItems(s.lines.join('\n'), s.who));
+  return {comments: out, decision: sections[0].lines.join('\n').trim(), found:true};
+}
+
+/* ---------- example (fictional) ---------- */
+const EXAMPLE = `Decision: Major revision
+
+Dear Dr Author,
+
+Thank you for submitting your manuscript "Who keeps composting? Household food-waste habits in two towns". The reviewers see value in the study but raise concerns that need a careful revision. Please answer each comment point by point.
+
+Sincerely,
+The Handling Editor
+
+Reviewer 1
+
+This is an interesting study on an important topic. My main worry is the sample, and what it can tell us.
+
+1. The survey sample (n = 212) comes from two towns that already run a council composting scheme. I am not sure the findings say anything about households without such a scheme.
+
+2. The interview section reads as a list of quotes. How were the themes developed, and who coded them?
+
+3. The discussion claims that "habit, not attitude, drives composting". The regression only shows an association.
+
+Reviewer 2
+
+1. Why only two towns? The paper should say clearly whom these results apply to.
+
+2. The authors do not report how missing survey answers were handled. Table 3 has 212 cases but Table 4 has 187.
+
+3. I would prefer the theory of planned behaviour as the framework, rather than habit theory.
+
+4. The authors ignore the cost of compost bins. Surely price matters more than habit.
+
+5. Minor: the abstract says the survey ran in 2021, the methods say 2022.`;
+const EXAMPLE_FILL = {
+  'R1.0': {concern:'Broadly positive; the main worry is whom the sample can speak for.', type:'problem', sig:'A', plan:'Answered under 1.1 and 2.1.', stance:'agree',
+    reply:'Thank you for your positive reading of the study. We answer the concern about the sample under comments 1.1 and 2.1 below.'},
+  'R1.1': {concern:'The findings may only hold for towns that already run a composting scheme.', type:'problem', sig:'A',
+    plan:'We added a scope statement to the abstract and the methods, and a limitations paragraph on households without a scheme.', stance:'agree', where:'p. 2, l. 31; p. 9, l. 204–215',
+    reply:'Thank you; we agree. Both towns run a council scheme, so our findings speak to households that already have one. We now say this in the abstract and the methods, and we added a limitations paragraph on households without a scheme (p. 2, l. 31; p. 9, l. 204–215).'},
+  'R1.2': {concern:'The qualitative analysis is not transparent.', type:'problem', plan:'We added the coding steps, who coded, how we agreed on themes, and a codebook table.'},
+  'R1.3': {concern:'The claim is causal, but the evidence is an association.', type:'problem', plan:'We reworded the causal claims in the abstract, the discussion and the conclusion.'},
+  'R2.1': {concern:'The paper does not say whom the results apply to.', type:'problem', sig:'A', plan:'The same change as for 1.1.'},
+  'R2.2': {concern:'Cases drop between tables with no explanation.', type:'problem', plan:'We now report missing answers and explain the drop from 212 to 187.'},
+  'R2.3': {concern:'Another theory might explain the behaviour better.', type:'preference', plan:'We keep habit theory, say why, and discuss planned behaviour as an alternative.', stance:'disagree',
+    reply:'We respectfully disagree. As we clearly stated in the introduction, habit theory fits our question better. The theory of planned behaviour is beyond the scope of this paper.'},
+  'R2.4': {concern:'Cost may matter more than habit.', type:'misreading', plan:'We moved the cost result from Table 2 into the main text of the results.'}
+};
+function exampleState(){
+  const r = parseLetter(EXAMPLE);
+  const st = Object.assign(blank(), {raw: EXAMPLE, decision: r.decision, comments: r.comments, example: true, found: r.found, step: S.step,
+    title:'Who keeps composting? Household food-waste habits in two towns', editorName:'Dr Editor'});
+  const keep = S; S = st; const L = labelMap(); S = keep;
+  for (const c of st.comments) Object.assign(c, EXAMPLE_FILL[L[c.id] && L[c.id].short] || {});
+  return st;
+}
+
+/* ---------- runtime capabilities ---------- */
+// Inside Claude the page gets window.claude; on its own website (GitHub Pages) it does not.
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+let sample = null, downloads = null, aiOff = false;
+const aiBusy = new Set(); const aiNote = {};
+const aiOn = () => !!sample && !aiOff;
+const canSave = () => !!downloads || !IN_CLAUDE;
+(async () => {
+  if (!IN_CLAUDE) return;
+  claude.use('sample').then(s => { sample = s || null; if (sample) render(); }).catch(() => {});
+  claude.use('downloads').then(d => { downloads = d || null; if (downloads) render(); }).catch(() => {});
+})();
+function aiMsg(e){
+  const c = e && e.code;
+  if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(c)) { aiOff = true; return ''; }
+  if (c === 'cancelled') return '';
+  if (c === 'rate_limited') return e.reason === 'usage_limit' ? 'You have reached your Claude usage limit. Try again later.' : 'Too many requests at once. Wait a moment, then try again.';
+  if (c === 'session_expired') return 'Please sign in to Claude again, then try again.';
+  if (c === 'refused') return 'Claude declined this one. Try rewording the text.';
+  if (c === 'invalid_json') return 'The answer came back in the wrong shape. Try again.';
+  if (c === 'prompt_too_large') return 'That is too much text for one request. Try one comment at a time.';
+  if (c === 'empty_completion') return 'Claude gave an empty answer. Try one comment at a time.';
+  return 'Something went wrong on the way. Try again.';
+}
+const ALLOWED_TYPES = ['problem', 'preference', 'misreading'];
+function translatePrompt(list, L){
+  return 'You help an academic author read peer-review comments calmly, before they answer them. You see only the comments, not the paper.\n' +
+    'For each comment, give:\n' +
+    '- "concern": the concern under the comment, in one plain sentence from the reviewer\'s side, without judging it (at most 25 words);\n' +
+    '- "type": "problem" (a real problem in the paper that needs a change), "preference" (the reviewer\'s taste or a different approach; the author could keep theirs with a reason) or "misreading" (the reviewer seems to have missed or misread something the paper says). Without the paper you often cannot tell a misreading; then choose "problem" or "preference";\n' +
+    '- "fair": the fair point inside the comment, even if it is harshly worded (at most 20 words);\n' +
+    '- "same": the ids of OTHER comments in this list that raise the same concern in different words (often from another reviewer); [] if none.\n' +
+    'Reply with only a JSON array, one object per comment, in the same order, for example:\n' +
+    '[{"id":"R1.1","concern":"...","type":"problem","fair":"...","same":["R2.1"]}]\n\nComments:\n\n' +
+    list.map(c => '[' + L[c.id].short + '] (' + c.who + ') ' + c.text.slice(0, 2500)).join('\n\n');
+}
+async function aiTranslate(ids){
+  if (!aiOn()) return;
+  const L = labelMap(); const list = ordered().filter(c => ids.includes(c.id)); if (!list.length) return;
+  const key = ids.length > 1 ? 'all' : ids[0];
+  aiBusy.add(key); delete aiNote[key]; render();
+  try {
+    let res = await sample.json(translatePrompt(list, L), {modelTier:'quick'});
+    if (res && !Array.isArray(res) && Array.isArray(res.comments)) res = res.comments;
+    if (!Array.isArray(res)) throw {code:'invalid_json'};
+    const byLabel = {}; for (const c of list) byLabel[L[c.id].short] = c;
+    const groups = [];
+    res.forEach((r, i) => {
+      if (!r || typeof r !== 'object') return;
+      const c = byLabel[String(r.id || '')] || list[i]; if (!c) return;
+      const type = ALLOWED_TYPES.includes(r.type) ? r.type : '';
+      c.ai = {concern: String(r.concern || '').slice(0, 400), type, fair: String(r.fair || '').slice(0, 300)};
+      if (Array.isArray(r.same) && r.same.length) {
+        const g = [c.id]; for (const s of r.same) { const o = Object.values(byLabel).find(x => L[x.id].short === String(s)); if (o && o.id !== c.id) g.push(o.id); }
+        if (g.length > 1) groups.push(g);
+      }
+    });
+    if (ids.length > 1) {
+      const merged = [];
+      for (const g of groups) { const hit = merged.find(m => g.some(id => m.has(id))); if (hit) g.forEach(id => hit.add(id)); else merged.push(new Set(g)); }
+      S.aiSame = merged.map(m => [...m]);
+    }
+    save();
+  } catch (e) { const m = aiMsg(e); if (m) aiNote[key] = m; }
+  finally { aiBusy.delete(key); render(); }
+}
+function tonePrompt(c){
+  return 'You help an academic author check one reply in a response-to-reviewers letter. Good replies answer the concern under the comment. Agreeing: say what changed and where. Partly agreeing: show how the concern was met, and give a reason for the part not done. Disagreeing: (1) say what the reviewer asks and why it makes sense, (2) say what the paper would lose, (3) offer something back. The tone is a dialogue, not a defence: no "clearly", no blaming the reader, no sighs.\n' +
+    'Do not invent changes, results, page or line numbers the author did not state. Keep the author\'s facts; where a fact is missing, leave a [square-bracket placeholder].\n' +
+    'Reply with only JSON: {"issues": ["short issue", ...] (0 to 4 items), "rewrite": "the improved reply, same facts, similar length"}\n\n' +
+    'Reviewer comment:\n"""' + c.text.slice(0, 3000) + '"""\n\nThe author\'s stance: ' + (STANCES[c.stance] || 'not chosen') + '\n\nDraft reply:\n"""' + c.reply.slice(0, 3000) + '"""';
+}
+async function aiTone(c){
+  if (!aiOn() || !c.reply.trim()) return;
+  const key = 'tone:' + c.id; aiBusy.add(key); delete aiNote[key]; refreshCard(c);
+  try {
+    const r = await sample.json(tonePrompt(c), {modelTier:'quick'});
+    if (!r || typeof r !== 'object' || typeof r.rewrite !== 'string') throw {code:'invalid_json'};
+    c.tone = {issues: Array.isArray(r.issues) ? r.issues.slice(0, 4).map(String) : [], rewrite: r.rewrite.slice(0, 4000)}; save();
+  } catch (e) { const m = aiMsg(e); if (m) aiNote[key] = m; }
+  finally { aiBusy.delete(key); if (aiOff) render(); else refreshCard(c); }
+}
+
+/* ---------- tone checks (local) ---------- */
+const TONE = [
+  [/\b(clearly|obviously|of course|evidently)\b/i, w => '“' + w + '” can read as “you should have seen it”. Point to where it is instead.', w => '“' + w + '”'],
+  [/\bas (?:we |was |is |has been )?(?:already |clearly |previously )?(?:stated|mentioned|explained|noted|described|said)\b/i, w => '“' + w + '” tells the reviewer they missed it. If they missed it, other readers will too: make it easier to find.', () => '“as stated”'],
+  [/\bthe reviewer (?:has )?(?:failed|fails|did not understand|does not understand|misunderstood|misunderstands|overlooked|ignored|ignores|missed|is wrong|is mistaken|seems to have missed)\b/i, () => 'Blames the reader. Try “We see how this could be read as…”.', () => 'blames the reader'],
+  [/\b(incorrect|wrong|mistaken|baseless|unfounded|irrelevant|unjustified)\b/i, w => '“' + w + '” sounds like a verdict. Give the reason and the evidence instead.', w => '“' + w + '”'],
+  [/\bbeyond the scope\b/i, () => '“Beyond the scope” works only with a reason. Say why, and what you did instead.', () => '“beyond the scope”'],
+  [/\bunfortunately\b/i, () => '“Unfortunately” can sound like a sigh. You can usually delete it.', () => '“unfortunately”'],
+  [/\b(simply|merely)\b/i, w => '“' + w + '” can sound dismissive.', w => '“' + w + '”'],
+  [/!/, () => 'An exclamation mark rarely helps in a response letter.', () => '“!”']
+];
+function flagsOf(c){
+  const r = (c.reply || '').trim(); const f = [];
+  if (!r) return [{k:'empty', short:'not answered', m:'Not answered yet.'}];
+  if (/\[[^\]]*\]|_{2,}/.test(r)) f.push({k:'ph', short:'placeholders', m:'Fill the [placeholders] and p. __, l. __.'});
+  for (const [re, msg, short] of TONE) { const m = r.match(re); if (m) f.push({k:'tone', short: short(m[0]), m: msg(m[0])}); }
+  if (c.stance === 'disagree' && !/\b(because|since|reason|so that|would (?:lose|weaken|change|break|blur|remove|shift|narrow))\b/i.test(r)) f.push({k:'reason', short:'no reason', m:'Give your reason: what would the paper lose? Then offer something back.'});
+  if ((c.stance === 'agree' || c.stance === 'partly') && !/(\bp\.|\bpp\.|\bpage|\bl\.|\bll\.|\bline|\bsection|\btable|\bfigure|\bfig\.|\bappendix|\bsupplement|\bsee (?:below|above|comment|response)|\bcomments? \d)/i.test(r)) f.push({k:'where', short:'no location', m:'Say where the change is (page, line, section).'});
+  return f;
+}
+function template(c){
+  const concern = trimDot(c.concern) ? lcf(trimDot(c.concern)) : '[the concern, in your words]';
+  const where = (c.where || '').trim() || 'p. __, l. __';
+  const plan = trimDot(c.plan);
+  const did = (fallback) => (plan ? cap(plan) : fallback) + ' (' + where + ').';
+  switch (c.stance || DEF_STANCE[c.type] || 'agree') {
+    case 'agree': return 'Thank you for this comment; we agree. ' + did('We have [what you changed]');
+    case 'partly': return 'Thank you for raising this. We agree that the concern matters: ' + concern + '. ' + did('We have [what you changed]') + ' We have not [the part you did not do], because [your reason].';
+    case 'disagree': return 'Thank you for this suggestion. We understand why you ask for it: ' + concern + '. We have kept [the current approach], because changing it would [what the paper would lose]. To meet the concern, ' + (plan ? lcf(plan) : 'we have [what you offer back]') + ' (' + where + ').';
+    case 'clarify': return 'Thank you. We see how the text could be read this way. Our point is [one clear sentence]. ' + did('We have reworded the passage to make this clearer');
+  }
+  return '';
+}
+
+/* ---------- exports ---------- */
+function letterText(fmt){
+  const md = fmt === 'md', L = labelMap(), out = [];
+  out.push(md ? '# Response to reviewers' : 'RESPONSE TO REVIEWERS');
+  const t = S.title.trim(), id = S.msid.trim();
+  if (t || id) out.push('', (md ? '**Manuscript:** ' : 'Manuscript: ') + [t, id && '(' + id + ')'].filter(Boolean).join(' '));
+  out.push('', 'Dear ' + (S.editorName.trim() || 'Editor') + ',', '', (S.opening.trim() || OPENING));
+  let who = null;
+  for (const c of ordered()) {
+    if (c.who !== who) { who = c.who; out.push('', md ? '## ' + who : who.toUpperCase(), ''); }
+    const head = L[c.id].head;
+    const reply = c.reply.trim() || '[Not answered yet]';
+    if (md) out.push('**' + head + '**', '', c.text.split('\n').map(l => '> ' + l).join('\n'), '', '**Response.** ' + reply, '');
+    else out.push(head, 'Reviewer: ' + c.text, 'Response: ' + reply, '');
+  }
+  out.push('', 'Thank you again for your time and your comments.', '', 'Sincerely,', '[Your names]');
+  return out.join('\n').replace(/\n{3,}/g, '\n\n');
+}
+function tableCsv(){
+  const L = labelMap();
+  const rows = [['ID', 'Reviewer', 'Comment', 'Concern under it', 'Type', 'Signal', 'Priority', 'My plan', 'Stance', 'Where', 'Response']];
+  for (const c of ordered()) rows.push([L[c.id].short, c.who, c.text, c.concern, c.type ? TYPES[c.type].label : '', c.sig, PRIO[prioOf(c)], c.plan, c.stance ? STANCES[c.stance] : '', c.where, c.reply]);
+  return '﻿' + rows.map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+}
+function projectJson(){ const o = Object.assign({}, S); delete o.vent; o.app = 'reviewer-2-desk'; return JSON.stringify(o, null, 1); }
+function baseName(){ const s = (S.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); return s ? 'response-' + s : 'response-to-reviewers'; }
+function blobDownload(filename, data){
+  const ext = filename.split('.').pop();
+  const type = ({csv:'text/csv', json:'application/json', md:'text/markdown'})[ext] || 'text/plain';
+  const url = URL.createObjectURL(new Blob([data], {type: type + ';charset=utf-8'}));
+  const a = h('a', {href:url, download:filename, hidden:true}); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000); toast('Saved ' + filename);
+}
+async function saveFile(filename, data){
+  if (!IN_CLAUDE) { blobDownload(filename, data); return; }
+  if (!downloads) { toast('Saving files is not available here. Use Copy instead.'); return; }
+  try { await downloads.save({filename, data}); toast('Saved ' + filename); }
+  catch (e) {
+    const c = e && e.code;
+    if (c === 'declined') return;
+    if (c === 'rate_limited') { toast('A save is already waiting for you. Try again in a moment.'); return; }
+    if (c === 'host_unavailable') { toast('This app cannot save files. Open the page in a browser, or use Copy.'); return; }
+    toast('Saving is not available here. Use Copy instead.');
+    if (['unavailable', 'not_granted', 'capability_disabled', 'capability_removed'].includes(c)) { downloads = null; render(); }
+  }
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into your document.'); }
+  catch (e) { copyFallback(text); }
+}
+function copyFallback(text){
+  const ta = h('textarea', {class:'field', readonly:true, 'aria-label':'Letter text'}); ta.value = text;
+  const box = h('div', {id:'copyfb', onclick: ev => { if (ev.target === box) box.remove(); }},
+    h('div', {class:'card'}, h('strong', null, 'Copy the letter'), h('p', {class:'hint'}, 'The text is selected. Press Ctrl+C (or ⌘C) to copy it.'), ta,
+      h('div', {class:'row'}, h('button', {class:'btn', onclick: () => box.remove()}, 'Close'))));
+  document.body.append(box); ta.focus(); ta.select();
+}
+function openProject(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const o = JSON.parse(fr.result);
+      if (!o || o.app !== 'reviewer-2-desk' || !Array.isArray(o.comments)) throw 0;
+      const st = blank();
+      for (const k of ['raw', 'decision', 'title', 'msid', 'editorName', 'opening']) st[k] = String(o[k] || '');
+      st.pastedAt = typeof o.pastedAt === 'number' ? o.pastedAt : null; st.lockSkipped = !!o.lockSkipped; st.example = !!o.example; st.found = o.found !== false;
+      st.comments = o.comments.filter(c => c && typeof c === 'object').map(c => newC(String(c.who || 'Reviewer 1'), String(c.text || ''), {
+        overall: !!c.overall, minor: !!c.minor, concern: String(c.concern || ''), type: ALLOWED_TYPES.includes(c.type) ? c.type : '',
+        sig: /^[A-Z]$/.test(c.sig) ? c.sig : '', plan: String(c.plan || ''), stance: STANCES[c.stance] ? c.stance : '', where: String(c.where || ''), reply: String(c.reply || '')}));
+      st.vent = S.vent; st.step = 'triage'; S = st; saveNow(); render(); toast('Opened ' + file.name);
+    } catch (e) { toast('That file is not a Reviewer 2 Desk project.'); }
+  };
+  fr.readAsText(file);
+}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg, action, ms){
+  const t = document.getElementById('toast');
+  t.replaceChildren(h('span', null, msg));
+  if (action) t.append(h('button', {class:'linkbtn', onclick: () => { action.fn(); t.hidden = true; }}, action.label));
+  t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms || (action ? 8000 : 3200));
+}
+
+/* ---------- shared bits ---------- */
+function stepHead(n, title, lede){ return h('div', {class:'stephead'}, h('div', {class:'kicker'}, 'Step ' + n), h('h2', null, title), h('p', {class:'lede'}, lede)); }
+function go(step){ S.step = step; save(); render(true); }
+function navRow(prev, next, nextLabel){
+  return h('div', {class:'navrow'},
+    prev ? h('button', {class:'btn', onclick: () => go(prev)}, '← Back') : h('span'),
+    next ? h('button', {class:'btn primary', onclick: () => go(next)}, nextLabel || 'Next →') : h('span'));
+}
+function emptyState(){
+  return h('div', {class:'card empty'}, h('strong', null, 'Nothing here yet.'), h('p', {class:'hint'}, 'Paste a decision letter in step 1, or load the example to see how it works.'),
+    h('div', {class:'row'}, h('button', {class:'btn primary', onclick: () => go('paste')}, 'Go to step 1'), h('button', {class:'btn', onclick: loadExample}, 'Load the example')));
+}
+function exampleBanner(){
+  return h('div', {class:'banner'}, h('strong', null, 'Example'),
+    h('p', null, 'A made-up paper with made-up reviewers, partly filled in so you can see each step. Replace it with your own decision letter when you are ready.'),
+    h('button', {class:'btn small', onclick: () => { S = Object.assign(blank(), {vent:S.vent}); saveNow(); render(); }}, 'Clear the example'));
+}
+function lockBanner(){
+  return h('div', {class:'lock'}, h('div', {class:'ico'}, '24h'),
+    h('div', {class:'t'}, h('strong', null, 'Second read opens in ', h('span', {'data-countdown':''}, fmtLeft(lockLeft()))),
+      h('p', null, 'Read the decision once for your feelings, then wait a day and read it again for your thinking (Wang, 2026, citing Philip & Winton, 2025). Your table will be here.')),
+    h('button', {class:'btn', onclick: () => { S.lockSkipped = true; save(); render(); }}, 'Open anyway'));
+}
+function cid(s){ return h('span', {class:'cid'}, s); }
+function prioBadge(c){ const p = prioOf(c); return h('span', {class:'prio p' + p}, PRIO[p]); }
+function quote(text, cls){
+  const long = text.length > 520;
+  const q = h('p', {class:'q' + (cls ? ' ' + cls : '') + (long ? ' clamp' : '')}, text);
+  if (!long) return q;
+  const b = h('button', {class:'linkbtn', onclick: () => { const open = q.classList.toggle('clamp'); b.textContent = open ? 'Show all' : 'Show less'; }}, 'Show all');
+  return h('div', null, q, b);
+}
+function ta(c, field, ph, opts){
+  const t = h('textarea', {class:'field grow', placeholder: ph, 'aria-label': (opts && opts.label) || ph, rows: (opts && opts.rows) || 2});
+  t.value = c[field] || '';
+  t.addEventListener('input', () => { c[field] = t.value; save(); grow(t); if (opts && opts.oninput) opts.oninput(); });
+  return t;
+}
+
+/* ---------- step 1: paste ---------- */
+let armed = null, armT;
+function arm(key, btn, label){ if (armed === key) { armed = null; return true; } armed = key; btn.textContent = label; clearTimeout(armT); armT = setTimeout(() => { armed = null; render(); }, 5000); return false; }
+const hasWork = () => S.comments.some(c => c.concern || c.plan || c.reply || c.type);
+function loadExample(ev){
+  const btn = ev && ev.currentTarget;
+  if (!S.example && hasWork() && btn && !arm('example', btn, 'Replace your work with the example?')) return;
+  const vent = S.vent; S = exampleState(); S.vent = vent; S.step = 'paste'; saveNow(); render(); toast('Example loaded. It is fictional.');
+}
+function viewPaste(){
+  const sec = h('section', {class:'view'});
+  sec.append(stepHead('1', 'Paste the decision', 'Paste the whole decision letter with every reviewer’s report. The desk splits it into numbered comments, one per point. Check the split below and fix anything it got wrong.'));
+  if (S.example) sec.append(exampleBanner());
+  const area = h('textarea', {class:'field paste', placeholder:'Paste the editor’s letter and the reviewers’ comments here…\n\nReviewer 1\n1. …\n2. …\n\nReviewer 2\n1. …', 'aria-label':'Decision letter', spellcheck:'false'});
+  area.value = S.raw; area.addEventListener('input', () => { S.raw = area.value; save(); });
+  const splitBtn = h('button', {class:'btn primary'}, S.comments.length ? 'Split again' : 'Split into comments');
+  splitBtn.addEventListener('click', () => {
+    if (!S.raw.trim()) { toast('Paste the letter first.'); area.focus(); return; }
+    if (hasWork() && !arm('split', splitBtn, 'Replace the table and your notes?')) return;
+    const r = parseLetter(S.raw);
+    if (!r.comments.length) { toast('No comments found. Check the text, or add them by hand below.'); return; }
+    const wasExample = S.example;
+    S.comments = r.comments; S.decision = r.decision; S.found = r.found; S.aiSame = null;
+    if (wasExample || S.raw !== EXAMPLE) { S.example = S.raw === EXAMPLE; }
+    if (!S.example && !S.pastedAt) S.pastedAt = Date.now();
+    saveNow(); render();
+    toast(r.comments.length + ' comments found. Check them below.');
+  });
+  const clearBtn = h('button', {class:'btn danger'}, 'Clear everything');
+  clearBtn.addEventListener('click', () => {
+    if (!S.raw && !S.comments.length && !S.vent) return;
+    if (!arm('clear', clearBtn, 'Delete everything on this device?')) return;
+    S = blank(); saveNow(); render(); toast('Cleared. Nothing is left on this device.');
+  });
+  sec.append(h('div', {class:'card', style:'display:grid;gap:12px'}, area,
+    h('div', {class:'row'}, splitBtn, h('button', {class:'btn', onclick: loadExample}, 'Load the example'), h('span', {style:'flex:1'}), clearBtn),
+    h('p', {class:'hint'}, 'Rejected rather than revise and resubmit? Use it anyway: the table becomes your plan for the next journal.')));
+  if (S.comments.length) {
+    const L = labelMap();
+    const maxR = Math.max(3, ...S.comments.map(c => whoRank(c.who) === 99 ? 0 : whoRank(c.who))) + 1;
+    const whoOpts = ['Editor']; for (let i = 1; i <= maxR; i++) whoOpts.push('Reviewer ' + i);
+    const list = h('div', {class:'plist'});
+    for (const c of ordered()) {
+      const sel = h('select', {'aria-label':'Who wrote this comment'}, whoOpts.map(w => h('option', {value:w, selected: w === c.who}, w)));
+      sel.addEventListener('change', () => { c.who = sel.value; save(); render(); });
+      const idx = S.comments.indexOf(c);
+      const merge = h('button', {class:'btn small', disabled: idx === 0, title:'Join this comment to the one before it', onclick: () => {
+        const i = S.comments.indexOf(c); if (i < 1) return; const p = S.comments[i - 1]; p.text = p.text + '\n\n' + c.text; S.comments.splice(i, 1); save(); render(); }}, 'Join to previous');
+      const del = h('button', {class:'btn small', onclick: () => {
+        const i = S.comments.indexOf(c); S.comments.splice(i, 1); save(); render();
+        toast('Comment deleted.', {label:'Undo', fn: () => { S.comments.splice(i, 0, c); save(); render(); }}); }}, 'Delete');
+      const gen = h('label', {class:'tag', style:'display:inline-flex;gap:5px;align-items:center;cursor:pointer'},
+        h('input', {type:'checkbox', checked: c.overall, onchange: ev => { c.overall = ev.target.checked; save(); render(); }}), 'general');
+      list.append(h('div', {class:'pitem'}, h('div', {class:'pmeta'}, cid(L[c.id].short), sel, gen, c.minor && h('span', {class:'tag'}, 'minor'), h('span', {class:'spacer'}), merge, del),
+        ta(c, 'text', 'The comment', {label:'Comment text', rows:2})));
+    }
+    const add = h('button', {class:'btn', onclick: () => { const last = ordered().slice(-1)[0]; S.comments.push(newC(last ? last.who : 'Reviewer 1', '')); save(); render(); }}, '+ Add a comment');
+    sec.append(h('div', {style:'display:grid;gap:12px'},
+      h('div', {class:'row', style:'justify-content:space-between'}, h('h3', {style:'font-size:20px'}, 'Check the split · ' + S.comments.length + ' comments'),
+        h('p', {class:'hint'}, S.found ? 'One box per point. A “general” comment is the summary before a reviewer’s numbered points.' : 'No “Reviewer 1 / Reviewer 2” headings were found, so everything is under Reviewer 1. Fix the names with the menus.')),
+      S.decision ? h('details', {class:'card decision'}, h('summary', null, 'The editor’s letter (kept apart, not split)'), h('pre', null, S.decision),
+        h('div', {class:'row', style:'margin-top:10px'}, h('button', {class:'btn small', onclick: () => { S.comments.unshift(newC('Editor', S.decision)); save(); render(); }}, 'Add it as an editor comment'))) : null,
+      list, h('div', {class:'row'}, add)));
+    sec.append(navRow(null, 'read', 'Start the first read →'));
+  }
+  return sec;
+}
+
+/* ---------- step 2: first read ---------- */
+function viewRead(){
+  const sec = h('section', {class:'view'});
+  sec.append(stepHead('2', 'First read: for your feelings', 'Read every comment once, start to finish, without answering any of them. Then put the feelings somewhere: the box on the right. Tomorrow you read it again, for your thinking.'));
+  if (!S.comments.length) { sec.append(emptyState()); return sec; }
+  const L = labelMap();
+  const reading = h('div', {class:'card reading'});
+  let who = null, grp = null;
+  for (const c of ordered()) {
+    if (c.who !== who) { who = c.who; grp = h('div', null, h('h3', null, who, h('span', {class:'hint'}, (k => k + (k === 1 ? ' comment' : ' comments'))(S.comments.filter(x => x.who === who).length)))); reading.append(grp); }
+    grp.append(h('div', {class:'rc'}, h('div', null, cid(L[c.id].short)), h('p', null, c.text)));
+  }
+  const left = lockLeft();
+  const vent = h('textarea', {class:'field grow', rows:6, placeholder:'This is unfair because…  They didn’t even read…  I’m worried that…', 'aria-label':'Notes from the first read'});
+  vent.value = S.vent; vent.addEventListener('input', () => { S.vent = vent.value; save(); grow(vent); });
+  const side = h('div', {class:'lockcard'},
+    h('div', {class:'card', style:'display:grid;gap:10px'}, h('p', {class:'invite'}, 'A revise and resubmit is an invitation, not a rejection.'),
+      h('p', {class:'hint'}, 'Even a rejection is a reading of your paper by people who took the time.')),
+    h('div', {class:'card', style:'display:grid;gap:10px'}, h('div', {class:'kicker'}, 'Read 1 · notes'), vent,
+      h('p', {class:'hint'}, 'Never exported, never sent to Claude. It stays in this browser until you clear it.')),
+    h('div', {class:'card', style:'display:grid;gap:10px'}, h('div', {class:'kicker'}, 'Read 2 · for your thinking'),
+      left > 0 ? [h('div', {class:'clock'}, h('span', {'data-countdown':''}, fmtLeft(left)), h('small', null, 'to go')),
+        h('p', {class:'hint'}, 'Read it again tomorrow, then sort it. Philip and Winton (2025) suggest a day between the two reads.'),
+        h('div', {class:'row'}, h('button', {class:'btn', onclick: () => { S.lockSkipped = true; go('triage'); }}, 'I’ve had my day: open it now'))]
+      : [h('p', null, S.example ? 'The wait is off for the example.' : 'Ready. Read it once more, then sort each comment.'), h('div', {class:'row'}, h('button', {class:'btn primary', onclick: () => go('triage')}, 'Start the second read →'))]));
+  sec.append(h('div', {class:'readcols'}, reading, side), navRow('paste', left > 0 ? null : 'triage'));
+  return sec;
+}
+
+/* ---------- step 3: triage ---------- */
+function sigSelect(c){
+  const sigs = [...new Set(S.comments.map(x => x.sig).filter(Boolean))].sort();
+  const sel = h('select', {class:'sigsel', 'aria-label':'Signal: same concern as another comment', title:'Same concern as another comment? Give them one signal.'},
+    h('option', {value:''}, 'No signal'), sigs.map(s => h('option', {value:s, selected: c.sig === s}, 'Signal ' + s)), h('option', {value:'+'}, '+ New signal'));
+  sel.addEventListener('change', () => { c.sig = sel.value === '+' ? nextSig() : sel.value; save(); render(); });
+  return sel;
+}
+function aiBox(c){
+  const a = c.ai;
+  return h('div', {class:'aibox'}, h('div', {class:'h'}, '✦ Claude’s reading · a suggestion, not a verdict'),
+    h('dl', null, a.concern && [h('dt', null, 'Concern'), h('dd', null, a.concern)], a.type && [h('dt', null, 'Type'), h('dd', null, TYPES[a.type].label)], a.fair && [h('dt', null, 'Fair point'), h('dd', null, a.fair)]),
+    h('div', {class:'row'}, h('button', {class:'btn small', onclick: () => { if (a.concern) c.concern = a.concern; if (a.type) c.type = a.type; c.ai = null; save(); render(); }}, c.concern ? 'Replace mine with this' : 'Use this'),
+      h('button', {class:'linkbtn', onclick: () => { c.ai = null; save(); render(); }}, 'Dismiss')));
+}
+function trow(c, L){
+  const busy = aiBusy.has(c.id) || aiBusy.has('all');
+  const r = h('div', {class:'trow', 'data-type': c.type || 'none', id:'t-' + c.id});
+  r.append(
+    h('div', {class:'cell'},
+      h('div', {class:'rowmeta'}, cid(L[c.id].short), h('span', {class:'hint'}, c.who), c.overall && h('span', {class:'tag'}, 'general'), c.minor && h('span', {class:'tag'}, 'minor'), h('span', {style:'flex:1'}), prioBadge(c)),
+      quote(c.text),
+      h('div', {class:'sorters'},
+        h('div', {class:'chips', role:'group', 'aria-label':'Type of comment'}, Object.entries(TYPES).map(([k, t]) => h('button', {class:'chip t-' + k + (c.type === k ? ' on' : ''), 'aria-pressed': String(c.type === k), title: t.hint,
+          onclick: () => { c.type = c.type === k ? '' : k; save(); render(); }}, t.label))),
+        sigSelect(c)),
+      aiOn() && h('div', {class:'row'}, h('button', {class:'btn ai small', disabled: busy, title:'Sends this comment’s text to Claude on your account', onclick: () => aiTranslate([c.id])}, aiBusy.has(c.id) ? 'Thinking…' : '✦ Translate this one'),
+        aiNote[c.id] && h('span', {class:'note'}, aiNote[c.id]))),
+    h('div', {class:'cell'}, h('span', {class:'clabel'}, 'The concern under it'), ta(c, 'concern', 'In one plain sentence: what are they worried about?', {label:'The concern under it'})),
+    h('div', {class:'cell'}, h('span', {class:'clabel'}, 'My plan'), ta(c, 'plan', 'What will you do? Write it as done: “We added…”', {label:'My plan'})));
+  if (c.ai) r.append(aiBox(c));
+  return r;
+}
+function viewTriage(){
+  const sec = h('section', {class:'view'});
+  sec.append(stepHead('3', 'Second read: the table', 'Translate before you respond. For each comment: what is the concern under it, what kind of comment is it, and what will you do? When two reviewers say the same thing in different words, give them one signal. That goes to the top.'));
+  if (!S.comments.length) { sec.append(emptyState()); return sec; }
+  const locked = lockLeft() > 0;
+  if (locked) sec.append(lockBanner());
+  const body = h('div', {class:'view' + (locked ? ' dim' : '')}); if (locked) body.inert = true;
+  const L = labelMap();
+  const n = {problem:0, preference:0, misreading:0, none:0}; S.comments.forEach(c => n[c.type || 'none']++);
+  const sigs = [...new Set(S.comments.map(c => c.sig).filter(Boolean))].sort();
+  const sum = h('div', {class:'card summary'},
+    h('div', {class:'tally'}, h('div', null, h('b', null, S.comments.length), 'comments'), h('div', {class:'red'}, h('b', null, n.problem), 'real problems'),
+      h('div', {class:'amber'}, h('b', null, n.preference), 'preferences'), h('div', {class:'teal'}, h('b', null, n.misreading), 'misreadings'),
+      n.none ? h('div', {class:'muted'}, h('b', null, n.none), 'not sorted yet') : null),
+    sigs.length ? h('div', {class:'sigs'}, sigs.map(s => {
+      const mem = ordered().filter(c => c.sig === s); const cross = sigCross(s);
+      return h('div', {class:'sigline'}, h('span', {class:'sig'}, 'Signal ' + s), mem.map(c => cid(L[c.id].short)),
+        h('span', {class:'hint'}, cross ? 'Two reviewers, one concern: answer this first.' : mem.length > 1 ? 'Same reviewer, one concern: answer it once and point back.' : 'Only one comment so far.'));
+    })) : h('p', {class:'hint'}, 'No signals yet. Read across the reviewers: when two of them raise the same concern in different words, give both comments the same signal.'),
+    (S.aiSame || []).map(g => g.filter(id => S.comments.some(c => c.id === id))).filter(g => g.length > 1)
+      .filter(g => { const s = new Set(g.map(id => S.comments.find(c => c.id === id).sig)); return !(s.size === 1 && !s.has('')); })
+      .map(g => h('div', {class:'suggest'}, '✦ Claude thinks these raise the same concern:', g.map(id => cid(L[id].short)),
+        h('button', {class:'btn small', onclick: () => { const mem = g.map(id => S.comments.find(c => c.id === id)); const s = (mem.find(c => c.sig) || {}).sig || nextSig(); mem.forEach(c => c.sig = s); S.aiSame = S.aiSame.filter(x => x !== g && x.join() !== g.join()); save(); render(); }}, 'Give them one signal'),
+        h('button', {class:'linkbtn', onclick: () => { S.aiSame = S.aiSame.filter(x => x.join() !== g.join()); save(); render(); }}, 'No'))));
+  const orderSeg = h('div', {class:'seg', role:'group', 'aria-label':'Order'},
+    [['letter', 'Reviewer order'], ['prio', 'Priority order']].map(([k, lab]) => h('button', {'aria-pressed': String(S.order === k), onclick: () => { S.order = k; save(); render(); }}, lab)));
+  const tools = h('div', {class:'toolbar'}, orderSeg,
+    aiOn() ? h('div', {class:'aiwrap'}, h('span', {class:'hint'}, 'Sends the comment texts only (not your notes or plan) to Claude, on your own account.'),
+      h('button', {class:'btn ai', disabled: aiBusy.size > 0, onclick: () => aiTranslate(S.comments.map(c => c.id))}, aiBusy.has('all') ? 'Reading all comments…' : '✦ Translate all with Claude'),
+      aiNote.all && h('span', {class:'note'}, aiNote.all)) : null);
+  const list = S.order === 'prio' ? ordered().map((c, i) => ({c, i})).sort((a, b) => prioOf(a.c) - prioOf(b.c) || a.i - b.i).map(x => x.c) : ordered();
+  const grid = h('div', {class:'tgrid', role:'table', 'aria-label':'Triage table'},
+    h('div', {class:'thead', role:'row'}, h('div', null, 'The comment'), h('div', null, 'The concern under it'), h('div', null, 'My plan')),
+    list.map(c => trow(c, L)));
+  body.append(sum, tools, grid, h('p', {class:'hint'}, 'Real problem: fix it. Preference: weigh it, and you may keep your approach with a reason. Misreading: one clear sentence, and make the passage easier to find. Keep asking what the paper is trying to become.'));
+  sec.append(body, navRow('read', 'letter', 'Write the letter →'));
+  return sec;
+}
+
+/* ---------- step 4: letter ---------- */
+let previewOpen = false;
+function refreshCard(c){ const el = document.getElementById('l-' + c.id); if (el) el.replaceWith(lcard(c, labelMap())); fillAside(); }
+function lcard(c, L){
+  if (!c.stance && c.type) c.stance = DEF_STANCE[c.type];
+  const card = h('article', {class:'lcard', id:'l-' + c.id, 'data-type': c.type || 'none'});
+  const flagsUl = h('ul', {class:'flags'});
+  const paintFlags = () => {
+    const f = flagsOf(c);
+    flagsUl.replaceChildren(...(f.length ? f.map(x => h('li', {class: x.k === 'tone' ? 'tone' : ''}, x.m)) : [h('li', {class:'ok'}, 'Answered, with no flags.')]));
+  };
+  const reply = ta(c, 'reply', 'Your response to this comment', {label:'Response to ' + L[c.id].head, rows:4, oninput: () => { paintFlags(); fillAside(); }});
+  const tplBtn = h('button', {class:'btn small'}, c.reply.trim() ? 'Replace with a template' : 'Start from a template');
+  tplBtn.addEventListener('click', () => {
+    if (c.reply.trim() && !arm('tpl' + c.id, tplBtn, 'Replace your draft?')) return;
+    c.reply = template(c); c.tone = null; save(); refreshCard(c);
+  });
+  const where = h('input', {class:'field', placeholder:'e.g. p. 12, l. 240–251; Table 3', 'aria-label':'Where in the revised paper'});
+  where.value = c.where; where.addEventListener('input', () => { c.where = where.value; save(); });
+  const tkey = 'tone:' + c.id;
+  appendAll(card,
+    h('div', {class:'head'}, cid(L[c.id].short), h('h4', null, L[c.id].head), c.type && h('span', {class:'tag'}, TYPES[c.type].label), c.sig && h('span', {class:'sig'}, 'Signal ' + c.sig), h('span', {style:'flex:1'}), prioBadge(c)),
+    quote(c.text),
+    (c.concern || c.plan) && h('dl', {class:'carry'}, c.concern && [h('dt', null, 'concern'), h('dd', null, c.concern)], c.plan && [h('dt', null, 'plan'), h('dd', null, c.plan)]),
+    h('div', {class:'row'}, h('div', {class:'seg', role:'group', 'aria-label':'Your stance'}, Object.entries(STANCES).map(([k, lab]) => h('button', {'aria-pressed': String(c.stance === k), onclick: () => { c.stance = k; save(); refreshCard(c); }}, lab)))),
+    c.stance && h('p', {class:'stancehint'}, STANCE_HINT[c.stance]),
+    h('label', {class:'lab'}, 'Where in the revised paper (used by the template)', where),
+    reply,
+    h('div', {class:'row'}, tplBtn,
+      aiOn() && h('button', {class:'btn ai small', disabled: aiBusy.has(tkey) || !c.reply.trim(), title:'Sends this comment and your draft reply to Claude on your account', onclick: () => aiTone(c)}, aiBusy.has(tkey) ? 'Checking…' : '✦ Check the tone'),
+      aiNote[tkey] && h('span', {class:'note'}, aiNote[tkey])),
+    flagsUl,
+    c.tone && h('div', {class:'aibox', style:'margin:0'}, h('div', {class:'h'}, '✦ Claude’s check · compare before you use it'),
+      c.tone.issues.length ? h('ul', null, c.tone.issues.map(i => h('li', null, i))) : h('p', null, 'No issues found.'),
+      h('p', {class:'q'}, c.tone.rewrite),
+      h('div', {class:'row'}, h('button', {class:'btn small', onclick: () => { c.reply = c.tone.rewrite; c.tone = null; save(); refreshCard(c); }}, 'Use this version'),
+        h('button', {class:'linkbtn', onclick: () => { c.tone = null; save(); refreshCard(c); }}, 'Keep mine'))));
+  paintFlags();
+  return card;
+}
+function jump(id){ const el = document.getElementById('l-' + id); if (el) { el.scrollIntoView({behavior:'smooth', block:'start'}); const t = el.querySelector('textarea'); if (t) setTimeout(() => t.focus({preventScroll:true}), 350); } }
+function fillAside(a){
+  a = a || document.getElementById('aside'); if (!a) return;
+  const L = labelMap(), all = ordered();
+  const ans = all.filter(c => c.reply.trim()).length;
+  const open = all.filter(c => !c.reply.trim());
+  const fl = all.map(c => ({c, f: flagsOf(c).filter(x => x.k !== 'empty')})).filter(x => x.f.length);
+  const pre = h('pre', {class:'preview'}, letterText('txt'));
+  const det = h('details', {class:'acard', open: previewOpen}, h('summary', null, 'Preview the letter'), pre);
+  det.addEventListener('toggle', () => { previewOpen = det.open; });
+  const file = h('input', {type:'file', accept:'.json,application/json', hidden:true, onchange: ev => { const f = ev.target.files[0]; if (f) openProject(f); }});
+  a.replaceChildren();
+  appendAll(a,
+    h('div', {class:'acard'}, h('div', {class:'kicker'}, 'Progress'),
+      h('div', {class:'big'}, String(ans), h('span', null, ' / ' + all.length + ' answered')), h('div', {class:'bar'}, h('i', {style:'width:' + (all.length ? Math.round(100 * ans / all.length) : 0) + '%'})),
+      open.length ? h('div', {class:'todo'}, h('span', null, 'Not answered: '), h('span', null, open.map((c, i) => [i ? ', ' : '', h('button', {class:'linkbtn mono', onclick: () => jump(c.id)}, L[c.id].short)]))) : null,
+      fl.length ? h('ul', {class:'todo'}, fl.map(x => h('li', null, h('button', {class:'linkbtn mono', onclick: () => jump(x.c.id)}, L[x.c.id].short), h('span', null, x.f.map(f => f.short).join(' · ')))))
+        : (ans === all.length ? h('p', {class:'ok'}, 'Every comment has an answer, with no flags.') : null)),
+    h('div', {class:'acard exp'}, h('div', {class:'kicker'}, 'Take it with you'),
+      h('div', {class:'row'}, h('button', {class:'btn primary', onclick: () => copyText(letterText('txt'))}, 'Copy the letter')),
+      canSave() ? [h('div', {class:'row'}, h('button', {class:'btn', onclick: () => saveFile(baseName() + '.md', letterText('md'))}, 'Save .md'), h('button', {class:'btn', onclick: () => saveFile(baseName() + '.txt', letterText('txt'))}, 'Save .txt')),
+        h('div', {class:'row'}, h('button', {class:'btn', onclick: () => saveFile('reviewer-table.csv', tableCsv())}, 'Save the table (.csv)'))]
+        : h('p', {class:'hint'}, 'Saving files works when this page is open in Claude. Copy works everywhere.'),
+      h('div', {class:'kicker', style:'margin-top:6px'}, 'Project file'),
+      h('p', {class:'hint'}, 'Your work lives in this browser only. Save a project file to move it to another computer or keep a backup. Read-1 notes are left out.'),
+      h('div', {class:'row'}, canSave() && h('button', {class:'btn small', onclick: () => saveFile(baseName() + '.r2desk.json', projectJson())}, 'Save project'),
+        h('button', {class:'btn small', onclick: () => file.click()}, 'Open a project'), file)),
+    det);
+}
+function viewLetter(){
+  const sec = h('section', {class:'view'});
+  sec.append(stepHead('4', 'The response letter', 'Write it as a dialogue, not a defence. Agree: say what changed and where. Partly agree: show how you met the concern. Disagree: give your reason, and offer something back.'));
+  if (!S.comments.length) { sec.append(emptyState()); return sec; }
+  const locked = lockLeft() > 0;
+  if (locked) sec.append(lockBanner());
+  const L = labelMap();
+  const main = h('div', {class:'lmain'});
+  const fld = (k, lab, ph) => { const i = h('input', {class:'field', placeholder: ph}); i.value = S[k]; i.addEventListener('input', () => { S[k] = i.value; save(); fillAside(); }); return h('label', {class:'lab'}, lab, i); };
+  const opening = h('textarea', {class:'field grow', rows:3, 'aria-label':'Opening paragraph', placeholder: OPENING}); opening.value = S.opening || OPENING;
+  opening.addEventListener('input', () => { S.opening = opening.value; save(); grow(opening); fillAside(); });
+  main.append(h('div', {class:'card', style:'display:grid;gap:12px'}, h('div', {class:'kicker'}, 'Letter heading'),
+    h('div', {class:'fields'}, h('div', {class:'wide'}, fld('title', 'Manuscript title', 'The title of your paper')), fld('msid', 'Manuscript ID (optional)', 'e.g. ABC-2026-0123'), fld('editorName', 'Dear…', 'Editor'),
+      h('label', {class:'lab wide'}, 'Opening paragraph', opening))));
+  let who = null;
+  for (const c of ordered()) {
+    if (c.who !== who) { who = c.who; main.append(h('h3', {class:'grp'}, who)); }
+    main.append(lcard(c, L));
+  }
+  main.append(h('p', {class:'hint'}, 'The letter keeps the reviewers’ order. Answer the top-priority comments first, then the rest. Check every page and line number against the final manuscript before you send it.'));
+  const aside = h('aside', {class:'laside', id:'aside', 'aria-label':'Progress and export'});
+  const grid = h('div', {class:'lgrid' + (locked ? ' dim' : '')}, main, aside); if (locked) grid.inert = true;
+  sec.append(grid, navRow('triage', null));
+  queueMicrotask(() => fillAside(aside));
+  return sec;
+}
+
+/* ---------- render ---------- */
+const STEPS = [['paste', 'Paste'], ['read', 'First read'], ['triage', 'Triage'], ['letter', 'Letter']];
+function stepMeta(k){
+  const n = S.comments.length;
+  if (k === 'paste') return n ? n + ' comments' : 'start here';
+  if (!n) return '—';
+  const left = lockLeft();
+  if (k === 'read') return left > 0 ? fmtLeft(left) + ' to Read 2' : 'done';
+  if (k === 'triage') return (left > 0 ? 'opens later · ' : '') + S.comments.filter(c => c.type).length + '/' + n + ' sorted';
+  return S.comments.filter(c => c.reply.trim()).length + '/' + n + ' answered';
+}
+function renderSteps(){
+  const box = document.getElementById('steps');
+  box.replaceChildren(...STEPS.map(([k, lab], i) => {
+    const idx = STEPS.findIndex(s => s[0] === S.step);
+    return h('button', {class:'step' + (i < idx ? ' done' : ''), 'aria-current': S.step === k ? 'step' : null, onclick: () => go(k)},
+      h('span', {class:'n'}, String(i + 1)), h('span', null, h('b', null, lab), h('i', null, stepMeta(k))));
+  }));
+}
+const VIEWS = {paste: viewPaste, read: viewRead, triage: viewTriage, letter: viewLetter};
+function render(top){
+  if (!VIEWS[S.step]) S.step = 'paste';
+  const y = top === true ? 0 : window.scrollY;
+  renderSteps();
+  document.getElementById('view').replaceChildren(VIEWS[S.step]());
+  requestAnimationFrame(() => { document.querySelectorAll('textarea.grow').forEach(grow); window.scrollTo({top:y}); });
+}
+let wasLocked = lockLeft() > 0;
+setInterval(() => {
+  const left = lockLeft();
+  if (left > 0) { document.querySelectorAll('[data-countdown]').forEach(e => { e.textContent = fmtLeft(left); }); renderSteps(); }
+  else if (wasLocked) render();
+  wasLocked = left > 0;
+}, 30000);
+/* privacy panel: open by default; remembers if this viewer hid it */
+const privBtn = document.getElementById('privBtn'), priv = document.getElementById('priv');
+function setPriv(open){ priv.hidden = !open; privBtn.setAttribute('aria-expanded', String(open)); try { localStorage.setItem('r2desk.privHidden', open ? '' : '1'); } catch (e) {} }
+try { if (localStorage.getItem('r2desk.privHidden') === '1') { priv.hidden = true; privBtn.setAttribute('aria-expanded', 'false'); } } catch (e) {}
+privBtn.addEventListener('click', () => setPriv(priv.hidden));
+document.getElementById('privHide').addEventListener('click', () => setPriv(false));
+if (!IN_CLAUDE) {
+  document.getElementById('privAi').replaceChildren(h('h3', null, 'No AI in this copy'),
+    h('p', null, 'This copy of the app never sends your text anywhere. It works offline once loaded. (The version inside Claude has optional ✦ helpers that can ask Claude, on your own account.)'));
+}
+
+/* standalone website: install as an app (PWA) and work offline */
+const installBtn = document.getElementById('installBtn');
+let deferredInstall = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (!IN_CLAUDE && !isStandalone()) {
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; installBtn.hidden = false; });
+  window.addEventListener('appinstalled', () => { installBtn.hidden = true; deferredInstall = null; toast('Installed. Open Reviewer 2 Desk from your home screen or app list.'); });
+  if (isIOS) installBtn.hidden = false;
+  installBtn.addEventListener('click', async () => {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      try { const r = await deferredInstall.userChoice; if (r.outcome === 'accepted') installBtn.hidden = true; } catch (e) {}
+      deferredInstall = null;
+    } else toast('On iPhone or iPad: tap the Share button, then “Add to Home Screen”.', null, 9000);
+  });
+}
+if (!IN_CLAUDE && 'serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+window.addEventListener('resize', () => document.querySelectorAll('textarea.grow').forEach(grow));
+if (!S.comments.length && !S.raw) { const vent = S.vent; S = exampleState(); S.vent = vent; S.step = 'paste'; }
+render();
+</script>
+</body>
+</html>
